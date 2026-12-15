@@ -63,8 +63,8 @@ export default function Login() {
         <div className="brand" style={{ padding: 0 }}><Logo />Công việc &amp; Báo cáo</div>
         <Art />
         <div style={{ display: 'grid', gap: 10, maxWidth: 520 }}>
-          <h1 style={{ color: '#f6ecd2' }}>Báo cáo trình lãnh đạo, tự lập từ công việc hằng ngày</h1>
-          <p style={{ opacity: 0.8 }}>Theo dõi dự án, công việc và KPI của cả nhóm. Chọn kỳ tuần, tháng, quý hay năm là có ngay báo cáo có trang bìa, biểu đồ, so sánh kỳ trước, xuất PDF và Word.</p>
+          <h1>Báo cáo trình lãnh đạo, tự lập từ công việc hằng ngày</h1>
+          <p style={{ opacity: 0.72, fontSize: 16 }}>Theo dõi dự án, công việc và KPI của cả nhóm. Chọn kỳ tuần, tháng, quý hay năm là có ngay báo cáo có trang bìa, biểu đồ, so sánh kỳ trước, xuất PDF và Word.</p>
         </div>
       </section>
       <section className="form">
@@ -80,7 +80,7 @@ export default function Login() {
           <button className="btn gold" disabled={busy} type="submit">{busy ? 'Đang xử lý…' : mode === 'in' ? 'Đăng nhập' : 'Tạo tài khoản'}</button>
         </form>
         {mode === 'in' && <button type="button" className="btn ghost sm" style={{ justifySelf: 'start' }} onClick={reset}>Quên mật khẩu</button>}
-        {msg && <p role="status" style={{ background: 'var(--pale)', color: 'var(--paleink)', padding: '10px 14px', borderRadius: 10, fontWeight: 600 }}>{msg}</p>}
+        {msg && <p role="status" style={{ background: 'var(--pale)', color: 'var(--paleink)', padding: '10px 14px', borderRadius: 8, fontWeight: 500, fontSize: 14 }}>{msg}</p>}
         <p className="small mute">Được mời vào nhóm? Tạo tài khoản bằng đúng email được mời, bạn sẽ tự động vào nhóm.</p>
       </section>
     </main>

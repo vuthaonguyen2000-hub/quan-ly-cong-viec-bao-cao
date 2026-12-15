@@ -29,8 +29,8 @@ export default function Goals() {
       </div>
       {!gs.length ? <Empty title="Chưa có chỉ tiêu" text="Ví dụ: số hồ sơ xử lý, doanh thu, tỷ lệ hài lòng, thời gian xử lý trung bình."><button type="button" className="btn pri" onClick={() => setOpen(null)}>Thêm chỉ tiêu</button></Empty> : <>
         <div className="hero" style={{ gridTemplateColumns: 'minmax(0,1fr) minmax(0,1fr)' }}>
-          <div className="a"><span style={{ opacity: 0.7 }}>{year === 'all' ? 'Tất cả' : 'Năm ' + year}</span><h1 style={{ color: '#f6ecd2', marginTop: 8 }}>{ok}/{gs.length} chỉ tiêu đã đạt</h1></div>
-          <div className="b" style={{ display: 'flex', alignItems: 'center', gap: 20 }}><Ring pct={avg} size={110} color="#8a6500" track="rgba(0,0,0,.08)" text="var(--paleink)" /><span>Mức hoàn thành bình quân<br /><b style={{ fontSize: 22 }}>{avg}%</b></span></div>
+          <div className="a"><span className="eyebrow">{year === 'all' ? 'Tất cả' : 'Năm ' + year}</span><h1 style={{ marginTop: 8 }}>{ok}/{gs.length} chỉ tiêu đã đạt</h1></div>
+          <div className="b" style={{ display: 'flex', alignItems: 'center', gap: 20 }}><Ring pct={avg} size={110} color="#a8781f" track="rgba(0,0,0,.07)" text="var(--paleink)" /><span>Mức hoàn thành bình quân<br /><b style={{ fontSize: 22 }}>{avg}%</b></span></div>
         </div>
         <div className="ggrid">
           {gs.map((g) => { const v = goalPct(g), p = g.project_id ? pmap[g.project_id] : null, ver = goalVerdict(g); return (

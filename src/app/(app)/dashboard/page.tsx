@@ -39,54 +39,58 @@ export default function Dashboard() {
   return (
     <>
       <div className="pagehead noprint">
-        <div><span className="mute small">Hôm nay {vn(t0)} · {wk.label}</span></div>
-        <div className="seg"><button type="button" className={mine ? 'on' : ''} onClick={() => setMine(true)}>Của tôi</button><button type="button" className={!mine ? 'on' : ''} onClick={() => setMine(false)}>Cả nhóm</button></div>
+        <div>
+          <span className="eyebrow">{vn(t0)} · {wk.label}</span>
+          <h1 style={{ marginTop: 6 }}>Xin chào{profile?.full_name ? ', ' + profile.full_name.trim().split(/\s+/).pop() : ''}</h1>
+          <p>{title}.</p>
+        </div>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+          <div className="seg"><button type="button" className={mine ? 'on' : ''} onClick={() => setMine(true)}>Của tôi</button><button type="button" className={!mine ? 'on' : ''} onClick={() => setMine(false)}>Cả nhóm</button></div>
+          <Link href="/reports" className="btn">Lập báo cáo</Link>
+          <button type="button" className="btn pri" onClick={() => setEdit(null)}><Plus size={17} />Công việc</button>
+        </div>
       </div>
-      <section className="hero">
-        <div className="a">
-          <h1 style={{ color: '#f6ecd2' }}>{title}</h1>
-          <div className="kpis">
-            <div className="kpi"><strong>{w}</strong><span>Xong tuần này</span><em>{d >= 0 ? '+' : '−'}{Math.abs(d)} so với tuần trước</em></div>
-            <div className="kpi"><strong>{dn(mo.s, mo.e)}</strong><span>Xong tháng này</span></div>
-            <div className="kpi"><strong>{ts.filter((t) => t.status === 'doing').length}</strong><span>Đang thực hiện</span></div>
-            <div className="kpi"><strong>{projects.filter((p) => p.status === 'doing').length}</strong><span>Dự án đang chạy</span></div>
-          </div>
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 24 }}>
-            <button type="button" className="btn gold" onClick={() => setEdit(null)}><Plus size={18} />Công việc</button>
-            <Link href="/reports" className="btn" style={{ borderColor: '#f6ecd2', color: '#f6ecd2' }}>Lập báo cáo</Link>
-          </div>
-        </div>
-        <div className="b">
-          <h2>Cần chú ý</h2>
-          {watch.length ? <ul style={{ listStyle: 'none', margin: '14px 0 0', padding: 0, display: 'grid', gap: 10 }}>
-            {watch.map((t) => (
-              <li key={t.id} onClick={() => setEdit(t)} style={{ cursor: 'pointer', display: 'flex', justifyContent: 'space-between', gap: 10, borderBottom: '1px solid color-mix(in srgb, currentColor 25%, transparent)', paddingBottom: 8 }}>
-                <span><b style={{ fontWeight: 600 }}>{t.title}</b><br /><Chip name={pmap[t.project_id || '']?.name || 'Việc chung'} color={projColor(pmap[t.project_id || ''])} /></span>
-                <span className="small" style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>{isLate(t) ? 'Trễ · ' : ''}{vn(t.due_date)}</span>
-              </li>))}
-          </ul> : <p style={{ marginTop: 12 }}>Không có việc trễ hay sắp đến hạn.</p>}
-        </div>
+      <section className="stats">
+        <div className="stat"><span>Hoàn thành tuần này</span><strong>{w}</strong><em className={d > 0 ? 'up' : d < 0 ? 'down' : ''}>{d >= 0 ? '+' : '−'}{Math.abs(d)} so với tuần trước</em></div>
+        <div className="stat"><span>Hoàn thành tháng này</span><strong>{dn(mo.s, mo.e)}</strong><em>{mo.label}</em></div>
+        <div className="stat"><span>Đang thực hiện</span><strong>{ts.filter((t) => t.status === 'doing').length}</strong><em className={late.length ? 'down' : ''}>{late.length ? `${late.length} việc trễ hạn` : 'Không có việc trễ'}</em></div>
+        <div className="stat"><span>Dự án đang chạy</span><strong>{projects.filter((p) => p.status === 'doing').length}</strong><em>{projects.length} dự án tất cả</em></div>
       </section>
-      <div className="split">
-        <div>
-          <h2>Tiến độ dự án</h2>
-          {act.map((p) => { const v = projectProgress(p, tasks); return (
-            <Link key={p.id} href={`/projects/${p.id}`} style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 52px', gap: '4px 12px', padding: '10px 0', borderBottom: '1px solid var(--line)', textDecoration: 'none' }}>
-              <span><Chip name={p.name} color={projColor(p)} /> <span className="small mute">{p.end_date ? '· hạn ' + vn(p.end_date) : ''}</span></span>
-              <strong style={{ textAlign: 'right' }}>{v}%</strong>
-              <div style={{ gridColumn: '1/-1' }}><Bar v={v} c={projColor(p)} /></div>
-            </Link>); })}
-          {!act.length && <p className="mute" style={{ marginTop: 12 }}>Không có dự án đang mở.</p>}
+      <div className="split" style={{ marginBottom: 16 }}>
+        <div className="card">
+          <div className="ch"><h2>Tiến độ dự án</h2><Link href="/projects" className="btn ghost sm">Xem tất cả</Link></div>
+          <div className="rows">
+            {act.map((p) => { const v = projectProgress(p, tasks); return (
+              <Link key={p.id} href={`/projects/${p.id}`} style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 48px', gap: '8px 12px', padding: '12px 0', textDecoration: 'none' }}>
+                <span><Chip name={p.name} color={projColor(p)} /> <span className="small mute">{p.end_date ? '· hạn ' + vn(p.end_date) : ''}</span></span>
+                <strong style={{ textAlign: 'right', fontWeight: 600, fontSize: 14 }}>{v}%</strong>
+                <div style={{ gridColumn: '1/-1' }}><Bar v={v} c={projColor(p)} /></div>
+              </Link>); })}
+          </div>
+          {!act.length && <p className="mute">Không có dự án đang mở.</p>}
         </div>
-        <div>
-          <h2>Việc hoàn thành theo tuần</h2>
-          <div className="weeks">{weeks.map((x, i) => <div key={i} className={x.c ? 'cur' : ''}><b>{x.n || ''}</b><i style={{ height: `${(x.n / mx) * 85}%` }} /></div>)}</div>
-          <div style={{ display: 'flex', gap: 6, fontSize: 12 }} className="mute">{weeks.map((x, i) => <span key={i} style={{ flex: 1, textAlign: 'center' }}>{i % 3 === 2 || x.c ? x.l : ''}</span>)}</div>
-          {yearGoals.length > 0 && <>
-            <h2 style={{ marginTop: 32 }}>Chỉ tiêu KPI</h2>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(130px,1fr))', gap: 12, marginTop: 12 }}>
-              {yearGoals.map((g) => <Link key={g.id} href="/goals" style={{ textDecoration: 'none', display: 'grid', justifyItems: 'center', gap: 6, textAlign: 'center' }}><Ring pct={goalPct(g)} size={88} /><span className="small">{g.name}</span></Link>)}
-            </div></>}
+        <div className="card">
+          <div className="ch"><h2>Cần chú ý</h2>{late.length > 0 && <span className="pill late">{late.length} trễ hạn</span>}</div>
+          {watch.length ? <ul className="rows" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+            {watch.map((t) => (
+              <li key={t.id} onClick={() => setEdit(t)} style={{ cursor: 'pointer', display: 'flex', justifyContent: 'space-between', gap: 12, padding: '11px 0' }}>
+                <span style={{ display: 'grid', gap: 3 }}><span style={{ fontWeight: 500, fontSize: 14 }}>{t.title}</span><Chip name={pmap[t.project_id || '']?.name || 'Việc chung'} color={projColor(pmap[t.project_id || ''])} /></span>
+                <span className="small" style={{ textAlign: 'right', whiteSpace: 'nowrap', color: isLate(t) ? 'var(--red)' : 'var(--mute)', fontWeight: 500 }}>{isLate(t) ? 'Trễ · ' : ''}{vn(t.due_date)}</span>
+              </li>))}
+          </ul> : <p className="mute">Không có việc trễ hay sắp đến hạn trong 7 ngày.</p>}
+        </div>
+      </div>
+      <div className="split">
+        <div className="card">
+          <div className="ch"><h2>Việc hoàn thành theo tuần</h2><span className="small mute">12 tuần gần nhất</span></div>
+          <div className="weeks">{weeks.map((x, i) => <div key={i} className={x.c ? 'cur' : ''}><b style={{ fontWeight: 600 }}>{x.n || ''}</b><i style={{ height: `${(x.n / mx) * 85}%` }} /></div>)}</div>
+          <div style={{ display: 'flex', gap: 8, fontSize: 11, marginTop: 6 }} className="mute">{weeks.map((x, i) => <span key={i} style={{ flex: 1, textAlign: 'center' }}>{i % 3 === 2 || x.c ? x.l : ''}</span>)}</div>
+        </div>
+        <div className="card">
+          <div className="ch"><h2>Chỉ tiêu KPI</h2><Link href="/goals" className="btn ghost sm">Chi tiết</Link></div>
+          {yearGoals.length ? <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(120px,1fr))', gap: 16 }}>
+            {yearGoals.map((g) => <Link key={g.id} href="/goals" style={{ textDecoration: 'none', display: 'grid', justifyItems: 'center', gap: 8, textAlign: 'center' }}><Ring pct={goalPct(g)} size={84} /><span className="small" style={{ color: 'var(--ink2)' }}>{g.name}</span></Link>)}
+          </div> : <p className="mute">Chưa có chỉ tiêu nào.</p>}
         </div>
       </div>
       {edit !== undefined && <TaskForm task={edit} onClose={() => setEdit(undefined)} />}

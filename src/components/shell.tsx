@@ -9,9 +9,10 @@ import { ROLE } from '@/lib/types';
 import { SetupNotice } from './setup';
 
 const NAV = [
-  ['/dashboard', 'Tổng quan', LayoutDashboard], ['/projects', 'Dự án', FolderKanban], ['/tasks', 'Công việc', ListChecks],
-  ['/timeline', 'Tiến độ (Gantt)', ChartGantt], ['/calendar', 'Lịch', CalendarDays], ['/goals', 'Mục tiêu & KPI', Target],
-  ['/reports', 'Báo cáo', FileText], ['/portfolio', 'Portfolio', Award], ['/settings', 'Cài đặt & nhóm', Settings],
+  ['Làm việc', [['/dashboard', 'Tổng quan', LayoutDashboard], ['/projects', 'Dự án', FolderKanban], ['/tasks', 'Công việc', ListChecks]]],
+  ['Kế hoạch', [['/timeline', 'Tiến độ (Gantt)', ChartGantt], ['/calendar', 'Lịch', CalendarDays], ['/goals', 'Mục tiêu & KPI', Target]]],
+  ['Trình bày', [['/reports', 'Báo cáo', FileText], ['/portfolio', 'Portfolio', Award]]],
+  ['Hệ thống', [['/settings', 'Cài đặt & nhóm', Settings]]],
 ] as const;
 
 export function Logo() {
@@ -29,20 +30,28 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="shell">
       <aside className={'side noprint' + (open ? ' open' : '')}>
         <div className="brand"><Logo />Công việc &amp; Báo cáo</div>
-        {NAV.map(([href, label, Icon]) => (
-          <Link key={href} href={href} className={'nav' + (path.startsWith(href) ? ' on' : '')}><Icon size={19} />{label}</Link>
+        {NAV.map(([sec, items]) => (
+          <div key={sec} style={{ display: 'grid', gap: 2 }}>
+            <span className="sec">{sec}</span>
+            {items.map(([href, label, Icon]) => (
+              <Link key={href} href={href} className={'nav' + (path.startsWith(href) ? ' on' : '')}><Icon size={17} strokeWidth={1.9} />{label}</Link>
+            ))}
+          </div>
         ))}
         <div className="ws">
           {workspaces.length > 1 ? (
-            <label style={{ display: 'grid', gap: 4 }}><span style={{ opacity: 0.7 }}>Không gian</span>
+            <label style={{ display: 'grid', gap: 4 }}><span className="mute">Không gian</span>
               <select value={ws?.id || ''} onChange={(e) => switchWs(e.target.value)}>{workspaces.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}</select></label>
-          ) : <span style={{ opacity: 0.85 }}>{ws?.name}</span>}
-          <span style={{ opacity: 0.6, fontSize: 13 }}>{profile?.full_name || session?.user.email}{role ? ' · ' + ROLE[role] : ''}</span>
-          <button type="button" className="btn sm" style={{ borderColor: '#4a3a18', color: '#e9dcb8' }} onClick={signOut}><LogOut size={16} />Đăng xuất</button>
+          ) : <span className="mute">{ws?.name}</span>}
+          <div className="me">
+            <span className="avatar">{(profile?.full_name || session?.user.email || '?').trim().split(/\s+/).pop()?.[0]?.toUpperCase()}</span>
+            <span style={{ flex: 1, minWidth: 0 }}><b>{profile?.full_name || session?.user.email}</b><span className="mute">{role ? ROLE[role] : ''}</span></span>
+            <button type="button" className="iconbtn" onClick={signOut} aria-label="Đăng xuất" title="Đăng xuất"><LogOut size={17} /></button>
+          </div>
         </div>
       </aside>
       <div className="main">
-        <div className="topbar noprint"><button type="button" className="iconbtn" onClick={() => setOpen(true)} aria-label="Mở menu"><Menu /></button>Công việc &amp; Báo cáo</div>
+        <div className="topbar noprint"><button type="button" className="iconbtn" onClick={() => setOpen(true)} aria-label="Mở menu"><Menu size={20} /></button><Logo />Công việc &amp; Báo cáo</div>
         {!ready || !session ? <p className="page mute">Đang tải dữ liệu…</p> : <div className="page">{children}</div>}
       </div>
     </div>

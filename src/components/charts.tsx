@@ -1,15 +1,15 @@
-export function Ring({ pct, size = 96, color = '#cfa22e', track = 'var(--line)', text = 'var(--ink)' }: { pct: number; size?: number; color?: string; track?: string; text?: string }) {
+export function Ring({ pct, size = 96, color = '#c09033', track = 'var(--card)', text = 'var(--ink)' }: { pct: number; size?: number; color?: string; track?: string; text?: string }) {
   const r = 40, c = 2 * Math.PI * r, v = Math.max(0, Math.min(100, pct));
   return (
     <svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={`${pct}%`}>
-      <circle cx="50" cy="50" r={r} fill="none" stroke={track} strokeWidth="12" />
-      <circle cx="50" cy="50" r={r} fill="none" stroke={pct > 100 ? '#1a1408' : color} strokeWidth="12" strokeLinecap="round" strokeDasharray={`${(v / 100) * c} ${c}`} transform="rotate(-90 50 50)" />
-      <text x="50" y="57" textAnchor="middle" fontSize="21" fontWeight="800" fill={text}>{pct}%</text>
+      <circle cx="50" cy="50" r={r} fill="none" stroke={track} strokeWidth="9" />
+      <circle cx="50" cy="50" r={r} fill="none" stroke={pct > 100 ? '#1f7a4d' : color} strokeWidth="9" strokeLinecap="round" strokeDasharray={`${(v / 100) * c} ${c}`} transform="rotate(-90 50 50)" />
+      <text x="50" y="57" textAnchor="middle" fontSize="20" fontWeight="650" fill={text}>{pct}%</text>
     </svg>
   );
 }
 
-const FONT = 'Be Vietnam Pro, Arial, sans-serif';
+const FONT = 'Inter, Arial, sans-serif';
 export const palette = (formal: boolean) => formal ? ['#111111', '#6b6b6b', '#a8a8a8', '#dddddd'] : ['#cfa22e', '#1a1408', '#c62845', '#e6dcc0'];
 
 export function Donut({ id, data, formal }: { id?: string; data: [string, number][]; formal: boolean }) {

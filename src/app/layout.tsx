@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import { Be_Vietnam_Pro, Tinos } from 'next/font/google';
+import { Inter, Tinos } from 'next/font/google';
 import './globals.css';
 import './report.css';
 import { DataProvider } from '@/components/data';
 
-const sans = Be_Vietnam_Pro({ variable: '--font-sans', subsets: ['latin', 'vietnamese'], weight: ['400', '500', '600', '700', '800'] });
+const sans = Inter({ variable: '--font-sans', subsets: ['latin', 'vietnamese'] });
 const serif = Tinos({ variable: '--font-serif', subsets: ['latin', 'vietnamese'], weight: ['400', '700'], style: ['normal', 'italic'] });
 
 export const metadata: Metadata = {

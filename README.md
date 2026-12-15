@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Công việc & Báo cáo
 
-## Getting Started
+Ứng dụng web quản lý dự án, công việc, mục tiêu/KPI và xuất báo cáo định kỳ (tuần, tháng, quý, 6 tháng, năm, tùy chọn) để trình lãnh đạo. Có nhiều người dùng, phân quyền theo nhóm và trang portfolio cá nhân công khai.
 
-First, run the development server:
+## Tính năng chính
+
+- **Dự án và công việc tách bạch**: dự án là "thư mục" có màu riêng, tiến độ, trang chi tiết; công việc là đầu việc cụ thể nằm trong một dự án hoặc là việc chung.
+- **Nhiều cách xem**: Tổng quan (của tôi / cả nhóm), danh sách, bảng Kanban kéo thả, biểu đồ Gantt, lịch tháng.
+- **Mục tiêu & KPI** theo dự án hoặc theo năm, tự đánh giá Vượt / Đạt / Chưa đạt.
+- **Trình tạo báo cáo**: chọn kỳ, phạm vi, các mục; so sánh với kỳ trước; biểu đồ; hai phong cách Hành chính (Times, trắng đen) và Hiện đại (vàng kim). Xuất PDF (in A4) và Word (.docx). Lưu bản chính thức, xem lại lịch sử.
+- **Báo cáo tự động** theo lịch, có thể gửi email.
+- **AI viết nhận định chung** (tùy chọn, cần khóa Anthropic).
+- **Nhóm và phân quyền**: Chủ sở hữu, Quản lý, Thành viên, Người xem; mời qua email.
+- **Portfolio công khai** tại `/p/<ten-cua-ban>`.
+
+## Công nghệ
+
+Next.js 16 (App Router), React 19, TypeScript, Supabase (Postgres + Auth + Realtime, bảo mật bằng Row Level Security), triển khai trên Vercel.
+
+## Triển khai
+
+Xem **[HUONG-DAN-TRIEN-KHAI.md](HUONG-DAN-TRIEN-KHAI.md)** (khoảng 15 phút, không cần cài gì trên máy).
+
+## Chạy trên máy (cho lập trình viên)
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local   # điền URL và khóa Supabase
+npm install
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Cơ sở dữ liệu: chạy `supabase/schema.sql` trong SQL Editor của Supabase (chạy lại nhiều lần vẫn an toàn).

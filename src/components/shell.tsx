@@ -2,15 +2,15 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { Award, CalendarDays, ChartGantt, FileText, FolderKanban, LayoutDashboard, ListChecks, LogOut, Menu, Settings, Target } from 'lucide-react';
+import { Award, Inbox, Users, CalendarDays, ChartGantt, FileText, FolderKanban, LayoutDashboard, ListChecks, LogOut, Menu, Settings, Target } from 'lucide-react';
 import { useData } from './data';
 import { configured } from '@/lib/supabase';
 import { ROLE } from '@/lib/types';
 import { SetupNotice } from './setup';
 
 const NAV = [
-  ['Làm việc', [['/dashboard', 'Tổng quan', LayoutDashboard], ['/projects', 'Dự án', FolderKanban], ['/tasks', 'Công việc', ListChecks]]],
-  ['Kế hoạch', [['/timeline', 'Tiến độ (Gantt)', ChartGantt], ['/calendar', 'Lịch', CalendarDays], ['/goals', 'Mục tiêu & KPI', Target]]],
+  ['Làm việc', [['/dashboard', 'Tổng quan', LayoutDashboard], ['/my-work', 'Việc của tôi', Inbox], ['/projects', 'Dự án', FolderKanban], ['/tasks', 'Công việc', ListChecks]]],
+  ['Kế hoạch', [['/timeline', 'Tiến độ (Gantt)', ChartGantt], ['/calendar', 'Lịch', CalendarDays], ['/goals', 'Mục tiêu & KPI', Target], ['/workload', 'Khối lượng việc', Users]]],
   ['Trình bày', [['/reports', 'Báo cáo', FileText], ['/portfolio', 'Portfolio', Award]]],
   ['Hệ thống', [['/settings', 'Cài đặt & nhóm', Settings]]],
 ] as const;

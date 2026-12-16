@@ -317,3 +317,25 @@ revoke execute on function public.create_workspace(text) from public, anon;
 revoke execute on function public.accept_invites() from public, anon;
 grant execute on function public.create_workspace(text) to authenticated;
 grant execute on function public.accept_invites() to authenticated;
+
+-- ---------- Nhật ký nhập liệu hằng ngày ----------
+create table if not exists public.daily_entries (
+  id uuid primary key default gen_random_uuid(),
+  workspace_id uuid not null references public.workspaces(id) on delete cascade,
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  entry_date date not null default current_date,
+  raw text not null default '',
+  summary jsonb not null default '[]'::jsonb,
+  created_at timestamptz not null default now()
+);
+create index if not exists daily_entries_ws_date on public.daily_entries (workspace_id, entry_date desc);
+alter table public.daily_entries enable row level security;
+drop policy if exists daily_read on public.daily_entries;
+create policy daily_read on public.daily_entries for select using (user_id = auth.uid() or public.ws_can(workspace_id, 'manager'));
+drop policy if exists daily_ins on public.daily_entries;
+create policy daily_ins on public.daily_entries for insert with check (user_id = auth.uid() and public.ws_can(workspace_id, 'member'));
+drop policy if exists daily_del on public.daily_entries;
+create policy daily_del on public.daily_entries for delete using (user_id = auth.uid());
+
+-- ---------- Giờ bắt đầu công việc (nhập từ khung hằng ngày) ----------
+alter table public.tasks add column if not exists start_time text default '';

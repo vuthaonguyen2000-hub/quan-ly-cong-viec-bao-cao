@@ -46,6 +46,7 @@ export default function Dashboard() {
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
           <div className="seg"><button type="button" className={mine ? 'on' : ''} onClick={() => setMine(true)}>Của tôi</button><button type="button" className={!mine ? 'on' : ''} onClick={() => setMine(false)}>Cả nhóm</button></div>
+          <Link href="/daily" className="btn gold">Nhập liệu hôm nay</Link>
           <Link href="/reports" className="btn">Lập báo cáo</Link>
           <button type="button" className="btn pri" onClick={() => setEdit(null)}><Plus size={17} />Công việc</button>
         </div>

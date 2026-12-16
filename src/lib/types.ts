@@ -18,6 +18,7 @@ export interface Task {
   id: string; workspace_id: string; project_id: string | null; title: string; description: string; status: Status;
   priority: Priority; assignee_id: string | null; start_date: string | null; due_date: string | null; done_date: string | null;
   progress: number; hours: number; result: string; issue: string; next_step: string; sort_order: number; created_by: string | null;
+  start_time?: string | null;
 }
 export interface Goal {
   id: string; workspace_id: string; project_id: string | null; owner_id: string | null; name: string; unit: string;

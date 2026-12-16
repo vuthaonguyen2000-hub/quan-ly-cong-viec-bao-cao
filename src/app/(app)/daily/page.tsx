@@ -99,7 +99,7 @@ export default function Daily() {
           placeholder={'Hôm nay bạn đã làm gì?\n- Từ 8h30 làm báo cáo giao ban, xong lúc 11h\n- Hôm qua đã gửi tờ trình mua sắm\n- Đang làm hồ sơ thầu gói 2, được 60%\n- Vướng: chưa có số liệu của phòng Kế toán'} aria-label="Nội dung nhật ký" />
         <div className="dl-cbar">
           <div className="dl-hints"><Lightbulb size={14} />
-            {['từ 8h30', 'xong lúc 11h', 'hôm qua', 'bắt đầu 2/12', '3h', '60%', '20 hồ sơ', 'tuần sau'].map((h) => <span key={h}>{h}</span>)}
+            {['Kế hoạch ngày mai:', 'Vướng mắc:', 'từ 8h30', 'hôm qua', '3h', '60%', '20 hồ sơ', 'tuần sau'].map((h) => <span key={h}>{h}</span>)}
           </div>
           <button type="button" className="btn gold" disabled={!text.trim()} onClick={analyse}><Sparkles size={16} />Phân tích và sắp xếp</button>
         </div>

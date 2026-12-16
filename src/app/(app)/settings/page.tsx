@@ -1,4 +1,5 @@
 'use client';
+import { ThemePicker } from '@/components/theme';
 import { useEffect, useState } from 'react';
 import { Mail, Trash2 } from 'lucide-react';
 import { useData } from '@/components/data';
@@ -51,6 +52,7 @@ export default function Settings() {
   return (
     <>
       <div className="pagehead"><div><h1>Cài đặt &amp; nhóm</h1><p>Hồ sơ cá nhân, thông tin in trên báo cáo, thành viên và báo cáo tự động.</p></div></div>
+      <ThemePicker />
       <div style={{ display: 'grid', gap: 20, maxWidth: 900 }}>
         <Section title="Hồ sơ cá nhân" text="Dùng cho phần đầu báo cáo, chữ ký và trang portfolio.">
           <div className="grid2">

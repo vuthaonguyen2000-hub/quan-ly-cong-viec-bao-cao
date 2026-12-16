@@ -1,3 +1,4 @@
+import { DEFAULT_THEME, themeScript } from '@/lib/themes';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { Inter, Plus_Jakarta_Sans, Tinos } from 'next/font/google';
@@ -16,7 +17,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="vi" className={`${sans.variable} ${serif.variable} ${jakarta.variable}`}>
+    <html lang="vi" data-theme={DEFAULT_THEME} suppressHydrationWarning className={`${sans.variable} ${serif.variable} ${jakarta.variable}`}>
+      <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body>
         <Suspense fallback={<p style={{ padding: 32 }}>Đang tải…</p>}>
           <DataProvider>{children}</DataProvider>

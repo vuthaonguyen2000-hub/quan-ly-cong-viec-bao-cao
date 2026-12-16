@@ -1,4 +1,4 @@
-export function Ring({ pct, size = 96, color = '#c09033', track = 'var(--card)', text = 'var(--ink)' }: { pct: number; size?: number; color?: string; track?: string; text?: string }) {
+export function Ring({ pct, size = 96, color = 'var(--gold)', track = 'var(--card)', text = 'var(--ink)' }: { pct: number; size?: number; color?: string; track?: string; text?: string }) {
   const r = 40, c = 2 * Math.PI * r, v = Math.max(0, Math.min(100, pct));
   return (
     <svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={`${pct}%`}>
@@ -28,7 +28,7 @@ export function Donut({ id, data, formal }: { id?: string; data: [string, number
 
 export function Bars({ id, data, formal }: { id?: string; data: { l: string; n: number }[]; formal: boolean }) {
   const W = 420, H = 190, top = 22, bottom = 28, n = data.length || 1, bw = (W - 20) / n, mx = Math.max(1, ...data.map((d) => d.n));
-  const fill = formal ? '#333' : '#cfa22e';
+  const fill = formal ? '#333' : 'var(--gold)';
   return (
     <svg id={id} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${W} ${H}`} width={W} height={H} fontFamily={RFONT(formal)} style={{ width: '100%', height: 'auto' }}>
       <rect width={W} height={H} fill="#fff" />

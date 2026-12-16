@@ -8,7 +8,7 @@ import { configured, sb } from '@/lib/supabase';
 import type { Goal, Task } from '@/lib/types';
 
 const ORDER: Kind[] = ['done', 'doing', 'plan', 'issue', 'goal', 'note'];
-const KCOLOR: Record<Kind, string> = { done: '#00a86b', doing: '#ef6c2f', plan: '#4c8dff', issue: '#e2445c', goal: '#9b5de5', note: '#9aa0a6' };
+const KCOLOR: Record<Kind, string> = { done: '#078d3b', doing: '#4194f6', plan: '#12b5cb', issue: '#e5383b', goal: '#a43cb4', note: '#87909e' };
 const DEST: Record<Kind, string> = { done: 'Đánh dấu hoàn thành trong Công việc', doing: 'Cập nhật tiến độ trong Công việc', plan: 'Thêm vào việc sắp làm', issue: 'Ghi vướng mắc vào công việc', goal: 'Cộng vào thực đạt của KPI', note: 'Chỉ lưu vào nhật ký' };
 const SAMPLE = `- Từ 8h30 làm báo cáo giao ban tuần, xong lúc 11h
 - Hôm qua đã xong dự thảo quy chế ký số, gửi phòng Pháp chế góp ý

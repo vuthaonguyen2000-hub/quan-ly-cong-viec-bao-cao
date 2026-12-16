@@ -106,7 +106,7 @@ export async function reportToDocx(m: ReportModel): Promise<Blob> {
     else {
       const g: Record<string, ReportModel['done']> = {}; m.done.forEach((t) => (g[t.group] = g[t.group] || []).push(t));
       let i = 0; const rows: TableRow[] = [];
-      Object.entries(g).forEach(([k, ts]) => { rows.push(new TableRow({ children: [cell(k, { b: true, span: 4, fill: 'F4F6F8' })] })); ts.forEach((t) => rows.push(new TableRow({ children: [cell(++i, { al: C }), cell(t.title + (t.who ? ` (${t.who})` : '')), cell(vn(t.date), { al: C }), cell(t.result)] }))); });
+      Object.entries(g).forEach(([k, ts]) => { rows.push(new TableRow({ children: [cell(k, { b: true, span: 4, fill: hx(AC.tint) })] })); ts.forEach((t) => rows.push(new TableRow({ children: [cell(++i, { al: C }), cell(t.title + (t.who ? ` (${t.who})` : '')), cell(vn(t.date), { al: C }), cell(t.result)] }))); });
       ch.push(table(['TT', 'Nội dung công việc', 'Hoàn thành', 'Kết quả'], [7, 38, 15, 40], rows));
     }
   }

@@ -1,23 +1,25 @@
 export interface Theme { id: string; name: string; note: string; swatch: string[] }
+/** Màu chủ đạo kiểu ClickUp: [màu chính, màu đậm, màu nền nhạt, trắng] */
 export const THEMES: Theme[] = [
-  { id: 'navy', name: 'Navy Đêm', note: 'Xanh navy đậm trên nền trắng. Nghiêm túc, đáng tin cậy, chuẩn mực tài chính – ngân hàng.', swatch: ['#1d3f8f', '#3b63c4', '#eef2fa', '#ffffff'] },
-  { id: 'royal', name: 'Xanh Hoàng gia', note: 'Xanh dương rực vừa phải. Năng động, công nghệ, kiểu phần mềm SaaS quốc tế.', swatch: ['#2f5bea', '#5b82f5', '#eef2ff', '#ffffff'] },
-  { id: 'emerald', name: 'Ngọc lục bảo', note: 'Xanh ngọc sâu. Sang, điềm tĩnh, gợi cảm giác bền vững và phát triển.', swatch: ['#0f7b5f', '#2fa883', '#e8f5f0', '#ffffff'] },
-  { id: 'teal', name: 'Xanh mòng két', note: 'Xanh pha lục lam. Tươi, hiện đại, dễ chịu khi nhìn lâu.', swatch: ['#0e7c86', '#2ba3ad', '#e6f4f5', '#ffffff'] },
-  { id: 'indigo', name: 'Chàm Indigo', note: 'Xanh tím chàm. Sáng tạo, trẻ trung, giống ClickUp và Linear.', swatch: ['#4f46e5', '#7c74f0', '#eef0ff', '#ffffff'] },
-  { id: 'plum', name: 'Tím mận', note: 'Tím mận trầm. Quý phái, tinh tế, khác biệt.', swatch: ['#7a2e6b', '#a5508f', '#f7ecf4', '#ffffff'] },
-  { id: 'burgundy', name: 'Đỏ rượu vang', note: 'Đỏ vang sẫm. Sang trọng, quyền lực, hợp báo cáo cấp cao.', swatch: ['#8e1b3a', '#b8405e', '#fbedf1', '#ffffff'] },
-  { id: 'mono', name: 'Đen trắng tối giản', note: 'Chỉ đen, trắng, xám. Tối giản kiểu Apple và Notion, nội dung là chính.', swatch: ['#111111', '#4a4a4a', '#f1f1f1', '#ffffff'] },
-  { id: 'slate', name: 'Xám xanh Slate', note: 'Xám pha xanh. Trung tính, chuyên nghiệp, rất thoáng mắt.', swatch: ['#475569', '#64748b', '#f1f4f7', '#ffffff'] },
-  { id: 'ocean', name: 'Xanh da trời', note: 'Xanh trời trong. Nhẹ nhàng, sạch sẽ, mở rộng cảm giác không gian.', swatch: ['#0369a1', '#0ea5e9', '#e9f5fc', '#ffffff'] },
+  { id: 'purple', name: 'Tím ClickUp', note: 'Màu đặc trưng của ClickUp, có dải gradient hồng–tím–xanh.', swatch: ['#7b68ee', '#5b4bd1', '#f1effe', '#ffffff'] },
+  { id: 'black', name: 'Than chì', note: 'Mặc định của ClickUp: tối giản, chữ và nút màu than chì.', swatch: ['#292d34', '#111317', '#eef0f3', '#ffffff'] },
+  { id: 'blue', name: 'Xanh dương', note: 'Tươi, sáng, gần với Google và Microsoft.', swatch: ['#0091ff', '#0070c9', '#e8f4ff', '#ffffff'] },
+  { id: 'indigo', name: 'Chàm', note: 'Xanh tím đậm, mạnh và hiện đại.', swatch: ['#4a2fff', '#3a22d6', '#eeebff', '#ffffff'] },
+  { id: 'violet', name: 'Tím hoa cà', note: 'Tím magenta, nổi bật, sáng tạo.', swatch: ['#a43cb4', '#86298f', '#f8ecfa', '#ffffff'] },
+  { id: 'pink', name: 'Hồng', note: 'Trẻ trung, mềm mại, điểm nhấn rõ.', swatch: ['#e8459b', '#c42a7c', '#fdecf5', '#ffffff'] },
+  { id: 'orange', name: 'Cam', note: 'Năng lượng, nhiệt huyết, dễ thấy.', swatch: ['#f76808', '#d14f00', '#fff1e8', '#ffffff'] },
+  { id: 'teal', name: 'Xanh mòng két', note: 'Mát mắt, cân bằng, chuyên nghiệp.', swatch: ['#0f9fa6', '#0a7c82', '#e6f6f7', '#ffffff'] },
+  { id: 'mint', name: 'Xanh bạc hà', note: 'Tươi mới, gợi tăng trưởng.', swatch: ['#10a36f', '#0a8257', '#e7f7f0', '#ffffff'] },
 ];
-export const DEFAULT_THEME = 'navy';
+export const DEFAULT_THEME = 'purple';
 export const themeScript = `try{var t=localStorage.getItem('theme');var ok=${JSON.stringify(THEMES.map((t) => t.id))};document.documentElement.dataset.theme=ok.indexOf(t)>-1?t:'${DEFAULT_THEME}'}catch(e){}`;
 
-/** Màu nhấn của bảng màu đang dùng, dạng hex, để vẽ biểu đồ và xuất Word. */
-export function accent(): { a: string; a2: string; tint: string } {
-  const fb = { a: '#1d3f8f', a2: '#16306d', tint: '#eef2fa' };
-  if (typeof window === 'undefined') return fb;
-  const t = THEMES.find((x) => x.id === document.documentElement.dataset.theme);
-  return t ? { a: t.swatch[0], a2: t.swatch[0], tint: t.swatch[2] } : fb;
+/** Bảng màu phụ nhiều màu kiểu ClickUp, dùng cho biểu đồ và dự án. */
+export const MULTI = ['#4194f6', '#fc6d7b', '#078d3b', '#f76808', '#a43cb4', '#12b5cb', '#7b68ee', '#87909e'];
+
+/** Màu của bảng màu đang dùng, dạng hex, để vẽ biểu đồ và xuất Word (không đọc được biến CSS). */
+export function accent(): { a: string; a2: string; tint: string; series: string[] } {
+  const t = (typeof window !== 'undefined' && THEMES.find((x) => x.id === document.documentElement.dataset.theme)) || THEMES[0];
+  const [a, a2, tint] = t.swatch;
+  return { a, a2, tint, series: [a, ...MULTI.filter((c) => c.toLowerCase() !== a.toLowerCase())] };
 }

@@ -2,43 +2,45 @@
 
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#ffffff, #0f1114);
-  --ink: light-dark(#14161a, #eceae4);
-  --ink2: light-dark(#3a3f47, #c9c6bd);
-  --mute: light-dark(#6b7280, #9aa0a8);
-  --line: light-dark(#ebedf0, #262a30);
-  --line2: light-dark(#dde0e5, #343941);
-  --card: light-dark(#f6f7f9, #181b20);
+  /* Hệ màu phong cách ClickUp: nền trắng, bề mặt xám rất nhạt, chữ than chì, màu chủ đạo đổi theo bảng màu */
+  --bg: light-dark(#ffffff, #111317);
+  --ink: light-dark(#292d34, #e9ebf0);
+  --ink2: light-dark(#4f5762, #c3c8d0);
+  --mute: light-dark(#7c828d, #9aa0aa);
+  --line: light-dark(#e8e8e8, #262a31);
+  --line2: light-dark(#d9d9d9, #353a42);
+  --card: light-dark(#f8f9fa, #181b20);
   --panel: light-dark(#ffffff, #15181c);
-  --gold: #1d3f8f;
-  --gold-grad: linear-gradient(135deg, #16306d, #3b63c4);
-  --goldt: light-dark(#16306d, #8fb0ff);
-  --pale: light-dark(#eef2fa, #1a2440);
-  --paleink: light-dark(#142a5c, #dbe5ff);
-  --red: light-dark(#c8283f, #ff7d8f);
-  --green: light-dark(#1f7a4d, #5fd39a);
-  --dark: #14161a;
-  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
-  --shadow-lg: 0 12px 32px -8px rgba(20, 22, 26, 0.14);
+  --gold: #7b68ee;
+  --gold-grad: linear-gradient(135deg, #fa12e3 -30%, #7612fa 45%, #12d0fa 140%);
+  --goldt: light-dark(#5b4bd1, #b6aaff);
+  --pale: light-dark(#f1effe, #231f3d);
+  --paleink: light-dark(#4a3bb8, #ded8ff);
+  --red: light-dark(#e5383b, #ff7b7d);
+  --green: light-dark(#078d3b, #4cd58a);
+  --dark: #292d34;
+  --shadow: 0 1px 2px rgba(41, 45, 52, 0.05);
+  --shadow-lg: 0 10px 30px -10px rgba(27, 23, 84, 0.16);
   --r: 12px;
-  --side-bg: var(--panel); --side-ink: var(--ink); --side-ink2: var(--ink2); --side-mute: var(--mute); --side-line: var(--line);
-  --side-hover: var(--card); --side-on-bg: var(--pale); --side-on-ink: var(--ink); --side-on-icon: var(--goldt);
+  --side-bg: light-dark(#f8f9fa, #14161a); --side-ink: var(--ink); --side-ink2: var(--ink2); --side-mute: var(--mute); --side-line: var(--line);
+  --side-hover: light-dark(#eef0f3, #1e2127); --side-on-bg: var(--pale); --side-on-ink: var(--goldt); --side-on-icon: var(--gold);
+  /* Trạng thái nhiều màu như ClickUp */
+  --st-todo: #87909e; --st-doing: #4194f6; --st-hold: #f76808; --st-done: #078d3b; --st-late: #e5383b;
 }
-/* ---------- Bảng màu: nền trắng, không dùng sắc vàng (chọn trong Cài đặt) ---------- */
-[data-theme=navy] { --gold: #1d3f8f; --gold-grad: linear-gradient(135deg, #16306d, #3b63c4); --goldt: light-dark(#16306d, #3b63c4); --pale: light-dark(#eef2fa, color-mix(in srgb, #1d3f8f 22%, #111)); --paleink: light-dark(#142a5c, #f3f4f6); --ink: light-dark(#0f1b33, #eceef1); --ink2: light-dark(#3a4559, #c6cad1); --dark: #0f1b33; }
-[data-theme=royal] { --gold: #2f5bea; --gold-grad: linear-gradient(135deg, #2246c0, #5b82f5); --goldt: light-dark(#2246c0, #5b82f5); --pale: light-dark(#eef2ff, color-mix(in srgb, #2f5bea 22%, #111)); --paleink: light-dark(#1c3aa0, #f3f4f6); --ink: light-dark(#111827, #eceef1); --ink2: light-dark(#374151, #c6cad1); --dark: #111827; }
-[data-theme=emerald] { --gold: #0f7b5f; --gold-grad: linear-gradient(135deg, #0b5f49, #2fa883); --goldt: light-dark(#0b5f49, #2fa883); --pale: light-dark(#e8f5f0, color-mix(in srgb, #0f7b5f 22%, #111)); --paleink: light-dark(#0a4f3d, #f3f4f6); --ink: light-dark(#0f1f1a, #eceef1); --ink2: light-dark(#34453f, #c6cad1); --dark: #0f1f1a; }
-[data-theme=teal] { --gold: #0e7c86; --gold-grad: linear-gradient(135deg, #0a5f67, #2ba3ad); --goldt: light-dark(#0a5f67, #2ba3ad); --pale: light-dark(#e6f4f5, color-mix(in srgb, #0e7c86 22%, #111)); --paleink: light-dark(#084e55, #f3f4f6); --ink: light-dark(#0d1d20, #eceef1); --ink2: light-dark(#33474a, #c6cad1); --dark: #0d1d20; }
-[data-theme=indigo] { --gold: #4f46e5; --gold-grad: linear-gradient(135deg, #3d35c4, #7c74f0); --goldt: light-dark(#3d35c4, #7c74f0); --pale: light-dark(#eef0ff, color-mix(in srgb, #4f46e5 22%, #111)); --paleink: light-dark(#312aa3, #f3f4f6); --ink: light-dark(#13122b, #eceef1); --ink2: light-dark(#3d3c57, #c6cad1); --dark: #13122b; }
-[data-theme=plum] { --gold: #7a2e6b; --gold-grad: linear-gradient(135deg, #5e2252, #a5508f); --goldt: light-dark(#5e2252, #a5508f); --pale: light-dark(#f7ecf4, color-mix(in srgb, #7a2e6b 22%, #111)); --paleink: light-dark(#4d1b43, #f3f4f6); --ink: light-dark(#1f1320, #eceef1); --ink2: light-dark(#4a3a48, #c6cad1); --dark: #1f1320; }
-[data-theme=burgundy] { --gold: #8e1b3a; --gold-grad: linear-gradient(135deg, #6f142d, #b8405e); --goldt: light-dark(#6f142d, #b8405e); --pale: light-dark(#fbedf1, color-mix(in srgb, #8e1b3a 22%, #111)); --paleink: light-dark(#5c1025, #f3f4f6); --ink: light-dark(#1f1215, #eceef1); --ink2: light-dark(#4a3a3e, #c6cad1); --dark: #1f1215; }
-[data-theme=mono] { --gold: #111111; --gold-grad: linear-gradient(135deg, #000000, #4a4a4a); --goldt: light-dark(#000000, #4a4a4a); --pale: light-dark(#f1f1f1, color-mix(in srgb, #111111 22%, #111)); --paleink: light-dark(#111111, #f3f4f6); --ink: light-dark(#111111, #eceef1); --ink2: light-dark(#3f3f3f, #c6cad1); --dark: #111111; }
-[data-theme=slate] { --gold: #475569; --gold-grad: linear-gradient(135deg, #334155, #64748b); --goldt: light-dark(#334155, #64748b); --pale: light-dark(#f1f4f7, color-mix(in srgb, #475569 22%, #111)); --paleink: light-dark(#1e293b, #f3f4f6); --ink: light-dark(#0f172a, #eceef1); --ink2: light-dark(#334155, #c6cad1); --dark: #0f172a; }
-[data-theme=ocean] { --gold: #0369a1; --gold-grad: linear-gradient(135deg, #075985, #0ea5e9); --goldt: light-dark(#075985, #0ea5e9); --pale: light-dark(#e9f5fc, color-mix(in srgb, #0369a1 22%, #111)); --paleink: light-dark(#0c4a6e, #f3f4f6); --ink: light-dark(#0c1a26, #eceef1); --ink2: light-dark(#334452, #c6cad1); --dark: #0c1a26; }
+/* ---------- Màu chủ đạo (giống tùy chọn màu không gian làm việc của ClickUp) ---------- */
+[data-theme=purple] { --gold: #7b68ee; --goldt: light-dark(#5b4bd1, color-mix(in srgb, #7b68ee 55%, #fff)); --gold-grad: linear-gradient(135deg, #fa12e3 -30%, #7612fa 45%, #12d0fa 140%); --pale: light-dark(#f1effe, color-mix(in srgb, #7b68ee 22%, #111)); --paleink: light-dark(#5b4bd1, #f3f4f6); }
+[data-theme=black] { --gold: #292d34; --goldt: light-dark(#111317, color-mix(in srgb, #292d34 55%, #fff)); --gold-grad: linear-gradient(135deg, #4f5762, #111317); --pale: light-dark(#eef0f3, color-mix(in srgb, #292d34 22%, #111)); --paleink: light-dark(#111317, #f3f4f6); }
+[data-theme=blue] { --gold: #0091ff; --goldt: light-dark(#0070c9, color-mix(in srgb, #0091ff 55%, #fff)); --gold-grad: linear-gradient(135deg, #12d0fa, #0070ff); --pale: light-dark(#e8f4ff, color-mix(in srgb, #0091ff 22%, #111)); --paleink: light-dark(#0070c9, #f3f4f6); }
+[data-theme=indigo] { --gold: #4a2fff; --goldt: light-dark(#3a22d6, color-mix(in srgb, #4a2fff 55%, #fff)); --gold-grad: linear-gradient(135deg, #7b68ee, #3a22d6); --pale: light-dark(#eeebff, color-mix(in srgb, #4a2fff 22%, #111)); --paleink: light-dark(#3a22d6, #f3f4f6); }
+[data-theme=violet] { --gold: #a43cb4; --goldt: light-dark(#86298f, color-mix(in srgb, #a43cb4 55%, #fff)); --gold-grad: linear-gradient(135deg, #fa12e3, #7612fa); --pale: light-dark(#f8ecfa, color-mix(in srgb, #a43cb4 22%, #111)); --paleink: light-dark(#86298f, #f3f4f6); }
+[data-theme=pink] { --gold: #e8459b; --goldt: light-dark(#c42a7c, color-mix(in srgb, #e8459b 55%, #fff)); --gold-grad: linear-gradient(135deg, #fc6d7b, #e8459b 60%, #a43cb4); --pale: light-dark(#fdecf5, color-mix(in srgb, #e8459b 22%, #111)); --paleink: light-dark(#c42a7c, #f3f4f6); }
+[data-theme=orange] { --gold: #f76808; --goldt: light-dark(#d14f00, color-mix(in srgb, #f76808 55%, #fff)); --gold-grad: linear-gradient(135deg, #fc6d7b, #f76808); --pale: light-dark(#fff1e8, color-mix(in srgb, #f76808 22%, #111)); --paleink: light-dark(#d14f00, #f3f4f6); }
+[data-theme=teal] { --gold: #0f9fa6; --goldt: light-dark(#0a7c82, color-mix(in srgb, #0f9fa6 55%, #fff)); --gold-grad: linear-gradient(135deg, #12d0fa, #0a7c82); --pale: light-dark(#e6f6f7, color-mix(in srgb, #0f9fa6 22%, #111)); --paleink: light-dark(#0a7c82, #f3f4f6); }
+[data-theme=mint] { --gold: #10a36f; --goldt: light-dark(#0a8257, color-mix(in srgb, #10a36f 55%, #fff)); --gold-grad: linear-gradient(135deg, #4cd58a, #0a8257); --pale: light-dark(#e7f7f0, color-mix(in srgb, #10a36f 22%, #111)); --paleink: light-dark(#0a8257, #f3f4f6); }
 * { box-sizing: border-box; min-width: 0; }
 html, body { height: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--font-sans), system-ui, sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; font-feature-settings: "cv11", "ss01"; }
-h1, h2, h3 { line-height: 1.2; margin: 0; letter-spacing: -0.02em; color: var(--ink); }
+h1, h2, h3 { line-height: 1.2; margin: 0; letter-spacing: -0.02em; color: var(--ink); font-family: var(--font-jakarta), var(--font-sans), system-ui, sans-serif; }
 h1 { font-size: clamp(24px, 2.6vw, 30px); font-weight: 650; }
 h2 { font-size: 17px; font-weight: 650; letter-spacing: -0.01em; }
 h3 { font-size: 15px; font-weight: 600; letter-spacing: -0.005em; }
@@ -81,8 +83,8 @@ button { cursor: pointer; }
 /* controls */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--line2); background: var(--panel); font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; box-shadow: var(--shadow); transition: background 0.15s, border-color 0.15s; }
 .btn:hover { background: var(--card); }
-.btn.pri { background: var(--ink); border-color: var(--ink); color: var(--panel); }
-.btn.pri:hover { background: var(--ink2); }
+.btn.pri { background: var(--gold); border-color: var(--gold); color: #fff; }
+.btn.pri:hover { background: var(--goldt); border-color: var(--goldt); }
 .btn.gold { background: var(--gold-grad); border-color: transparent; color: #fff; }
 .btn.gold:hover { filter: brightness(1.05); }
 .btn.ghost { background: transparent; box-shadow: none; border-color: transparent; color: var(--ink2); }
@@ -110,13 +112,14 @@ button { cursor: pointer; }
 /* bits */
 .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; padding: 2px 9px; border-radius: 99px; white-space: nowrap; background: var(--card); color: var(--ink2); border: 1px solid var(--line); }
 .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--mute); }
-.pill.done { background: color-mix(in srgb, var(--green) 10%, var(--panel)); border-color: color-mix(in srgb, var(--green) 25%, transparent); color: var(--green); }
-.pill.done::before { background: var(--green); }
-.pill.doing { background: var(--pale); border-color: color-mix(in srgb, var(--gold) 30%, transparent); color: var(--goldt); }
-.pill.doing::before { background: var(--gold); }
-.pill.hold::before { background: var(--line2); }
-.pill.late { background: color-mix(in srgb, var(--red) 9%, var(--panel)); border-color: color-mix(in srgb, var(--red) 25%, transparent); color: var(--red); }
-.pill.late::before { background: var(--red); }
+.pill { border: 0; font-weight: 600; font-size: 11.5px; letter-spacing: 0.02em; text-transform: uppercase; padding: 3px 9px; border-radius: 4px; }
+.pill::before { background: currentColor; }
+.pill.todo { background: color-mix(in srgb, var(--st-todo) 14%, var(--panel)); color: #5d6572; }
+.pill.done { background: var(--st-done); color: #fff; }
+.pill.done::before, .pill.doing::before, .pill.late::before, .pill.hold::before { background: rgba(255, 255, 255, 0.85); }
+.pill.doing { background: var(--st-doing); color: #fff; }
+.pill.hold { background: var(--st-hold); color: #fff; }
+.pill.late { background: var(--st-late); color: #fff; }
 .chip { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: var(--ink2); max-width: 100%; }
 .chip::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--c); flex: none; }
 .bar { height: 6px; background: var(--card); border-radius: 99px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
@@ -237,12 +240,12 @@ table.list tr.grp td { background: var(--panel); padding: 16px 14px 8px; border-
 /* report builder */
 .rep { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; align-items: start; }
 .ctrl { display: grid; gap: 16px; position: sticky; top: 16px; }
-.desk { background: light-dark(#ebe9e3, #181b20); border-radius: var(--r); padding: clamp(8px, 2.4vw, 36px); }
+.desk { background: light-dark(#f0f1f4, #181b20); border-radius: var(--r); padding: clamp(8px, 2.4vw, 36px); }
 @media (max-width: 1100px) { .rep { grid-template-columns: minmax(0, 1fr); } .ctrl { position: static; } }
 
 /* login */
 .auth { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); background: var(--panel); }
-.auth .art { margin: 12px; border-radius: 18px; background: radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--gold) 55%, #111) 0%, #12141a 60%); color: #eceae4; padding: clamp(28px, 4.5vw, 64px); display: flex; flex-direction: column; justify-content: space-between; gap: 28px; position: relative; overflow: hidden; }
+.auth .art { margin: 12px; border-radius: 18px; background: radial-gradient(90% 70% at 100% 0%, rgba(250, 18, 227, 0.45), transparent 60%), radial-gradient(80% 70% at 0% 100%, rgba(18, 208, 250, 0.35), transparent 60%), #1b1754; color: #eef0ff; padding: clamp(28px, 4.5vw, 64px); display: flex; flex-direction: column; justify-content: space-between; gap: 28px; position: relative; overflow: hidden; }
 .auth .art h1 { color: #fff; font-size: clamp(26px, 3vw, 38px); font-weight: 600; letter-spacing: -0.03em; }
 .auth .art .brand { color: #fff; }
 .auth .form { padding: clamp(28px, 5vw, 80px); display: grid; align-content: center; gap: 18px; width: 100%; max-width: 480px; justify-self: center; }

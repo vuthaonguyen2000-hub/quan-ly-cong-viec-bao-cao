@@ -38,4 +38,4 @@ export interface Schedule {
 export const ST: Record<Status, string> = { todo: 'Chưa bắt đầu', doing: 'Đang thực hiện', hold: 'Tạm dừng', done: 'Hoàn thành' };
 export const PR: Record<Priority, string> = { high: 'Cao', mid: 'Trung bình', low: 'Thấp' };
 export const ROLE: Record<Role, string> = { owner: 'Chủ sở hữu', manager: 'Quản lý', member: 'Thành viên', viewer: 'Chỉ xem' };
-export const PCOLORS = ['#a87a00', '#1f5f8b', '#8c2f45', '#2f6b4f', '#5b3f8c', '#b4541a', '#3d4a5c', '#6f7d1a'];
+export const PCOLORS = ['#1d3f8f', '#0f7b5f', '#8e1b3a', '#4f46e5', '#0e7c86', '#7a2e6b', '#475569', '#0369a1'];

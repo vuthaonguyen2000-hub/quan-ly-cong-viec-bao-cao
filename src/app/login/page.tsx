@@ -10,22 +10,22 @@ function Art() {
   return (
     <svg viewBox="0 0 520 300" width="100%" style={{ maxWidth: 560 }} aria-hidden>
       <defs>
-        <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stopColor="#b8871b" /><stop offset="1" stopColor="#f0d27a" /></linearGradient>
-        <linearGradient id="g2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fffaf0" /><stop offset="1" stopColor="#efe2bf" /></linearGradient>
+        <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stopColor="#5a7bd6" /><stop offset="1" stopColor="#a9c0f0" /></linearGradient>
+        <linearGradient id="g2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#ffffff" /><stop offset="1" stopColor="#e4e9f2" /></linearGradient>
       </defs>
       <ellipse cx="260" cy="282" rx="230" ry="14" fill="#000" opacity=".35" />
-      <g transform="rotate(-8 170 150)"><rect x="70" y="40" width="190" height="240" rx="10" fill="#3a2c0c" /><rect x="80" y="52" width="170" height="216" rx="6" fill="#4a3a14" /></g>
+      <g transform="rotate(-8 170 150)"><rect x="70" y="40" width="190" height="240" rx="10" fill="#2a3140" /><rect x="80" y="52" width="170" height="216" rx="6" fill="#353d4f" /></g>
       <rect x="150" y="22" width="210" height="260" rx="10" fill="url(#g2)" />
       <rect x="150" y="22" width="210" height="44" rx="10" fill="url(#g1)" />
       <rect x="150" y="56" width="210" height="10" fill="url(#g1)" />
-      <rect x="172" y="36" width="110" height="10" rx="5" fill="#1a1408" opacity=".75" />
-      {[0, 1, 2, 3].map((i) => <rect key={i} x={172 + i * 42} y={150 - [30, 52, 40, 70][i]} width="28" height={[30, 52, 40, 70][i]} rx="3" fill={i === 3 ? '#1a1408' : '#cfa22e'} />)}
-      <rect x="168" y="150" width="174" height="2" fill="#1a1408" />
-      {[0, 1, 2, 3].map((i) => <rect key={i} x="172" y={172 + i * 22} width={[160, 130, 150, 90][i]} height="8" rx="4" fill="#cdbb8c" />)}
-      <circle cx="400" cy="200" r="58" fill="#1a1408" stroke="url(#g1)" strokeWidth="6" />
-      <circle cx="400" cy="200" r="38" fill="none" stroke="#3a2c0c" strokeWidth="14" />
+      <rect x="172" y="36" width="110" height="10" rx="5" fill="#12151c" opacity=".75" />
+      {[0, 1, 2, 3].map((i) => <rect key={i} x={172 + i * 42} y={150 - [30, 52, 40, 70][i]} width="28" height={[30, 52, 40, 70][i]} rx="3" fill={i === 3 ? '#12151c' : '#8fa3c7'} />)}
+      <rect x="168" y="150" width="174" height="2" fill="#12151c" />
+      {[0, 1, 2, 3].map((i) => <rect key={i} x="172" y={172 + i * 22} width={[160, 130, 150, 90][i]} height="8" rx="4" fill="#c3ccdb" />)}
+      <circle cx="400" cy="200" r="58" fill="#12151c" stroke="url(#g1)" strokeWidth="6" />
+      <circle cx="400" cy="200" r="38" fill="none" stroke="#2a3140" strokeWidth="14" />
       <circle cx="400" cy="200" r="38" fill="none" stroke="url(#g1)" strokeWidth="14" strokeDasharray="170 239" transform="rotate(-90 400 200)" />
-      <text x="400" y="206" textAnchor="middle" fontSize="18" fontWeight="800" fill="#f6ecd2">71%</text>
+      <text x="400" y="206" textAnchor="middle" fontSize="18" fontWeight="800" fill="#eef2fa">71%</text>
     </svg>
   );
 }

@@ -1,3 +1,4 @@
+import { accent } from './themes';
 import {
   AlignmentType, BorderStyle, Document, ImageRun, Packer, PageBreak, Paragraph, ShadingType, Table, TableCell, TableRow, TextRun, WidthType,
 } from 'docx';
@@ -33,7 +34,7 @@ export async function reportToDocx(m: ReportModel): Promise<Blob> {
   });
   const nb = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
   const nob = { top: nb, bottom: nb, left: nb, right: nb, insideHorizontal: nb, insideVertical: nb };
-  const head = formal ? 'F5EFE0' : 'CFA22E';
+  const AC = accent(); const hx = (c: string) => c.replace('#', '').toUpperCase(); const head = formal ? 'EEF0F3' : hx(AC.a);
   const cell = (t: unknown, o: { b?: boolean; h?: boolean; al?: PO['al']; w?: number; span?: number; fill?: string } = {}) => new TableCell({
     children: [P(tr(t, { b: o.b, sz: 24 }), { after: 40, al: o.al })], columnSpan: o.span,
     shading: o.h || o.fill ? { type: ShadingType.CLEAR, fill: o.fill || head, color: 'auto' } : undefined,
@@ -42,7 +43,7 @@ export async function reportToDocx(m: ReportModel): Promise<Blob> {
   const table = (hd: string[], ws: number[], rows: TableRow[]) => new Table({ width: { size: 100, type: WidthType.PERCENTAGE },
     rows: [new TableRow({ tableHeader: true, children: hd.map((h, i) => cell(h, { b: true, h: true, al: C, w: ws[i] })) }), ...rows] });
   const ch: (Paragraph | Table)[] = []; let n = 0;
-  const H = (t: string) => ch.push(P(tr(`${ROMAN[n++]}. ${formal ? t.toUpperCase() : t}`, { b: true, c: formal ? undefined : '8A6500' }), { before: 240, after: 100, keep: true }));
+  const H = (t: string) => ch.push(P(tr(`${ROMAN[n++]}. ${formal ? t.toUpperCase() : t}`, { b: true, c: formal ? undefined : hx(AC.a2) }), { before: 240, after: 100, keep: true }));
   const note = (t: string) => ch.push(P(tr(t, { i: true }), { ind: true }));
   const bullet = (bold: string, rest: string) => ch.push(P([tr('–  '), ...(bold ? [tr(bold, { b: true })] : []), tr(rest)], { bullet: true, al: J }));
   const d = new Date(m.generatedAt);
@@ -51,7 +52,7 @@ export async function reportToDocx(m: ReportModel): Promise<Blob> {
   if (on('cover')) {
     if (h.parent) ch.push(P(tr(h.parent.toUpperCase()), { al: C, after: 0 }));
     ch.push(P(tr((h.unit || '').toUpperCase(), { b: true }), { al: C, after: 2400 }));
-    ch.push(P(tr('BÁO CÁO', { b: true, c: formal ? undefined : '8A6500', sz: 28 }), { al: C, after: 120 }));
+    ch.push(P(tr('BÁO CÁO', { b: true, c: formal ? undefined : hx(AC.a2), sz: 28 }), { al: C, after: 120 }));
     ch.push(P(tr(h.title.toUpperCase(), { b: true, sz: 44 }), { al: C, after: 240 }));
     ch.push(P(tr(m.period.label, { b: true, sz: 32 }), { al: C, after: 120 }));
     if (h.scope) ch.push(P(tr(h.scope), { al: C, after: 120 }));
@@ -73,7 +74,7 @@ export async function reportToDocx(m: ReportModel): Promise<Blob> {
   if (on('kpi')) {
     H('Tổng quan kết quả');
     ch.push(new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: [new TableRow({ children: ([[m.k.done, 'Việc hoàn thành'], [m.k.doing, 'Đang triển khai'], [m.k.late, 'Trễ hạn'], [m.k.rate === null ? '–' : m.k.rate + '%', 'Đúng hạn']] as [unknown, string][]).map(([v, l]) =>
-      new TableCell({ width: { size: 25, type: WidthType.PERCENTAGE }, shading: formal ? undefined : { type: ShadingType.CLEAR, fill: 'FBF3DC', color: 'auto' }, children: [P(tr(v, { b: true, sz: 36 }), { al: C, after: 0, before: 80 }), P(tr(l, { sz: 22 }), { al: C, after: 80 })] })) })] }));
+      new TableCell({ width: { size: 25, type: WidthType.PERCENTAGE }, shading: formal ? undefined : { type: ShadingType.CLEAR, fill: hx(AC.tint), color: 'auto' }, children: [P(tr(v, { b: true, sz: 36 }), { al: C, after: 0, before: 80 }), P(tr(l, { sz: 22 }), { al: C, after: 80 })] })) })] }));
     ch.push(P('', { after: 60 }));
     lines(m.summary).forEach((x) => ch.push(P(x, { ind: true, al: J })));
   }
@@ -105,7 +106,7 @@ export async function reportToDocx(m: ReportModel): Promise<Blob> {
     else {
       const g: Record<string, ReportModel['done']> = {}; m.done.forEach((t) => (g[t.group] = g[t.group] || []).push(t));
       let i = 0; const rows: TableRow[] = [];
-      Object.entries(g).forEach(([k, ts]) => { rows.push(new TableRow({ children: [cell(k, { b: true, span: 4, fill: 'FAF7EF' })] })); ts.forEach((t) => rows.push(new TableRow({ children: [cell(++i, { al: C }), cell(t.title + (t.who ? ` (${t.who})` : '')), cell(vn(t.date), { al: C }), cell(t.result)] }))); });
+      Object.entries(g).forEach(([k, ts]) => { rows.push(new TableRow({ children: [cell(k, { b: true, span: 4, fill: 'F4F6F8' })] })); ts.forEach((t) => rows.push(new TableRow({ children: [cell(++i, { al: C }), cell(t.title + (t.who ? ` (${t.who})` : '')), cell(vn(t.date), { al: C }), cell(t.result)] }))); });
       ch.push(table(['TT', 'Nội dung công việc', 'Hoàn thành', 'Kết quả'], [7, 38, 15, 40], rows));
     }
   }

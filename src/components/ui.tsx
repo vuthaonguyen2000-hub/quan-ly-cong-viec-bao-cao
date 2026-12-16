@@ -43,4 +43,6 @@ export const Avatar = ({ name }: { name: string }) => {
 export function Empty({ title, text, children }: { title: string; text: string; children?: React.ReactNode }) {
   return <div className="empty"><h3>{title}</h3><p className="mute">{text}</p><div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'center' }}>{children}</div></div>;
 }
-export const projColor = (p?: Project | null) => (p?.color && /^#[0-9a-f]{6}$/i.test(p.color) ? p.color : '#9a8f78');
+// màu cũ có sắc vàng/nâu được đổi sang màu mới khi hiển thị
+const OLD: Record<string, string> = { '#a87a00': '#1d3f8f', '#6f7d1a': '#0e7c86', '#b4541a': '#8e1b3a', '#1f5f8b': '#0369a1', '#8c2f45': '#8e1b3a', '#2f6b4f': '#0f7b5f', '#5b3f8c': '#4f46e5', '#3d4a5c': '#475569' };
+export const projColor = (p?: Project | null) => { const c = (p?.color || '').toLowerCase(); return /^#[0-9a-f]{6}$/.test(c) ? OLD[c] || c : '#8b93a1'; };

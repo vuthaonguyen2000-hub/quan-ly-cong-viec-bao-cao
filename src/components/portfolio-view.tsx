@@ -1,3 +1,4 @@
+import { projColor } from '@/components/ui';
 import { lines, vn } from '@/lib/dates';
 import { ST, type Status } from '@/lib/types';
 
@@ -30,7 +31,7 @@ export function PortfolioView({ d }: { d: PortfolioData }) {
         <h2>Dự án tiêu biểu</h2>
         {d.projects.length ? d.projects.map((x, i) => (
           <div key={i} style={{ display: 'grid', gridTemplateColumns: 'minmax(0,130px) minmax(0,1fr)', gap: 18, borderTop: '2px solid #1a1408', paddingTop: 16, breakInside: 'avoid' }}>
-            <div style={{ fontWeight: 800 }}>{yr(x.start_date, x.end_date)}<br /><span style={{ fontWeight: 500, fontSize: 14 }}>{ST[x.status]}</span><div style={{ width: 28, height: 6, borderRadius: 3, background: x.color, marginTop: 8 }} /></div>
+            <div style={{ fontWeight: 800 }}>{yr(x.start_date, x.end_date)}<br /><span style={{ fontWeight: 500, fontSize: 14 }}>{ST[x.status]}</span><div style={{ width: 28, height: 6, borderRadius: 3, background: projColor(x as never), marginTop: 8 }} /></div>
             <div>
               <h3 style={{ fontSize: 20 }}>{x.name}</h3>
               <div style={{ fontWeight: 600, marginTop: 4 }}>{[x.my_role, x.unit].filter(Boolean).join(' · ')}</div>

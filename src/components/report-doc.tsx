@@ -1,3 +1,4 @@
+import { projColor } from '@/components/ui';
 import { Bars, Donut } from './charts';
 import { ROMAN, fmtNum, type ReportModel } from '@/lib/report';
 import { lcFirst, lines, pad, vn } from '@/lib/dates';
@@ -87,7 +88,7 @@ export function ReportDocument({ m }: { m: ReportModel }) {
         </div></>}
 
       {on('prog') && m.projects.length > 0 && <>{H('Tiến độ các dự án')}
-        {m.projects.map((p, j) => <div className="pb" key={j}><span>{p.name}</span><div className="tr"><b style={{ width: p.progress + '%', background: formal ? undefined : p.color }} /></div><strong>{p.progress}%</strong></div>)}</>}
+        {m.projects.map((p, j) => <div className="pb" key={j}><span>{p.name}</span><div className="tr"><b style={{ width: p.progress + '%', background: formal ? undefined : projColor({ color: p.color } as never) }} /></div><strong>{p.progress}%</strong></div>)}</>}
 
       {on('goals') && m.goals.length > 0 && <>{H('Kết quả thực hiện chỉ tiêu')}
         <table><thead><tr><th style={{ width: 40 }}>TT</th><th>Chỉ tiêu</th><th>Kế hoạch</th><th>Thực hiện</th><th>Tỷ lệ</th><th>Đánh giá</th></tr></thead><tbody>

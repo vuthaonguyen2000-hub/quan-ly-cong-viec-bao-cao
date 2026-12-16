@@ -53,7 +53,7 @@ export default function Timeline() {
                 <div className="gt">{grid}{r && <div className="gbar" style={{ ...r, ['--c' as string]: c, background: `color-mix(in srgb, ${c} 45%, transparent)` }}><i className="pg" style={{ width: v + '%' }} /><span>{v}%</span></div>}</div></div>
               {showTasks && ts.sort((a, b) => String(a.start_date || '9').localeCompare(b.start_date || '9')).map((t) => taskRow(t, c))}
             </div>); })}
-          {showTasks && loose.length > 0 && <><div className="grow proj"><div className="gl">Việc chung</div><div className="gt">{grid}</div></div>{loose.map((t) => taskRow(t, '#9a8f78'))}</>}
+          {showTasks && loose.length > 0 && <><div className="grow proj"><div className="gl">Việc chung</div><div className="gt">{grid}</div></div>{loose.map((t) => taskRow(t, '#8b93a1'))}</>}
           {!ps.length && !loose.length && <p className="mute" style={{ padding: 16 }}>Chưa có dự án hay công việc có ngày tháng.</p>}
         </div>
       </div>

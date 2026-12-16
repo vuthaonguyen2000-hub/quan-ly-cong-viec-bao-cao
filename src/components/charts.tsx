@@ -1,16 +1,18 @@
-export function Ring({ pct, size = 96, color = 'var(--gold)', track = 'var(--card)', text = 'var(--ink)' }: { pct: number; size?: number; color?: string; track?: string; text?: string }) {
-  const r = 40, c = 2 * Math.PI * r, v = Math.max(0, Math.min(100, pct));
+import { accent } from '@/lib/themes';
+
+export function Ring({ pct, size = 96, color, track = 'var(--card)', text = 'var(--ink)' }: { pct: number; size?: number; color?: string; track?: string; text?: string }) {
+  const col = color || accent().a; const r = 40, c = 2 * Math.PI * r, v = Math.max(0, Math.min(100, pct));
   return (
     <svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={`${pct}%`}>
       <circle cx="50" cy="50" r={r} fill="none" stroke={track} strokeWidth="9" />
-      <circle cx="50" cy="50" r={r} fill="none" stroke={pct > 100 ? '#1f7a4d' : color} strokeWidth="9" strokeLinecap="round" strokeDasharray={`${(v / 100) * c} ${c}`} transform="rotate(-90 50 50)" />
+      <circle cx="50" cy="50" r={r} fill="none" stroke={pct > 100 ? '#1f7a4d' : col} strokeWidth="9" strokeLinecap="round" strokeDasharray={`${(v / 100) * c} ${c}`} transform="rotate(-90 50 50)" />
       <text x="50" y="57" textAnchor="middle" fontSize="20" fontWeight="650" fill={text}>{pct}%</text>
     </svg>
   );
 }
 
 const RFONT = (formal: boolean) => formal ? 'Times New Roman, serif' : 'SVN-Gilroy, Plus Jakarta Sans, Arial, sans-serif';
-export const palette = (formal: boolean) => formal ? ['#111111', '#6b6b6b', '#a8a8a8', '#dddddd'] : ['#b8862b', '#14161a', '#c8283f', '#e4ddcc'];
+export const palette = (formal: boolean) => formal ? ['#111111', '#6b6b6b', '#a8a8a8', '#dddddd'] : [accent().a, '#14161a', '#c8283f', '#d5d9e0'];
 
 export function Donut({ id, data, formal }: { id?: string; data: [string, number][]; formal: boolean }) {
   const C = palette(formal); const tot = data.reduce((s, x) => s + x[1], 0); const r = 62, c = 2 * Math.PI * r; let off = 0;
@@ -28,7 +30,7 @@ export function Donut({ id, data, formal }: { id?: string; data: [string, number
 
 export function Bars({ id, data, formal }: { id?: string; data: { l: string; n: number }[]; formal: boolean }) {
   const W = 420, H = 190, top = 22, bottom = 28, n = data.length || 1, bw = (W - 20) / n, mx = Math.max(1, ...data.map((d) => d.n));
-  const fill = formal ? '#333' : 'var(--gold)';
+  const fill = formal ? '#333' : accent().a;
   return (
     <svg id={id} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${W} ${H}`} width={W} height={H} fontFamily={RFONT(formal)} style={{ width: '100%', height: 'auto' }}>
       <rect width={W} height={H} fill="#fff" />

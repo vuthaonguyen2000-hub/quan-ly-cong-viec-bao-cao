@@ -1,5 +1,6 @@
 'use client';
 import { DndContext, PointerSensor, KeyboardSensor, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
+import { Check, Pencil } from 'lucide-react';
 import { useData } from './data';
 import { Avatar, Bar, Chip, projColor } from './ui';
 import { isLate } from '@/lib/report';
@@ -9,7 +10,7 @@ import { ST, type Status, type Task } from '@/lib/types';
 const COLS: Status[] = ['todo', 'doing', 'hold', 'done'];
 
 function Card({ t, onOpen }: { t: Task; onOpen: (t: Task) => void }) {
-  const { projects, names, can } = useData();
+  const { projects, names, can, save, toast } = useData();
   const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({ id: t.id, disabled: !can('member') });
   const p = projects.find((x) => x.id === t.project_id);
   const style = transform ? { transform: `translate(${transform.x}px, ${transform.y}px)`, zIndex: 10, position: 'relative' as const } : undefined;
@@ -22,6 +23,10 @@ function Card({ t, onOpen }: { t: Task; onOpen: (t: Task) => void }) {
         <span className="small" style={{ color: isLate(t) ? 'var(--red)' : 'var(--mute)', fontWeight: isLate(t) ? 700 : 400 }}>{t.status === 'done' ? 'Xong ' + vn(t.done_date) : t.due_date ? (isLate(t) ? 'Trễ · ' : 'Hạn ') + vn(t.due_date) : ''}</span>
         {t.assignee_id && names[t.assignee_id] && <Avatar name={names[t.assignee_id]} />}
       </div>
+      {can('member') && <div className="acts" onPointerDown={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+        {t.status !== 'done' && <button type="button" className="act ok" onClick={(e) => { e.stopPropagation(); save('tasks', { id: t.id, status: 'done', done_date: today(), progress: 100 }); toast(`Đã hoàn thành “${t.title}”`); }}><Check size={14} strokeWidth={2.6} />Xong</button>}
+        <button type="button" className="act ed" onClick={(e) => { e.stopPropagation(); onOpen(t); }}><Pencil size={14} />Sửa</button>
+      </div>}
     </div>
   );
 }
@@ -30,7 +35,7 @@ function Col({ s, list, onOpen }: { s: Status; list: Task[]; onOpen: (t: Task) =
   const { setNodeRef, isOver } = useDroppable({ id: s });
   const shown = s === 'done' ? list.slice(0, 30) : list;
   return (
-    <div ref={setNodeRef} className={'kcol' + (isOver ? ' over' : '')}>
+    <div ref={setNodeRef} className={'kcol k-' + s + (isOver ? ' over' : '')}>
       <h3>{ST[s]}<span className="pill">{list.length}</span></h3>
       {shown.map((t) => <Card key={t.id} t={t} onOpen={onOpen} />)}
       {list.length > shown.length && <p className="small mute">và {list.length - shown.length} việc khác</p>}

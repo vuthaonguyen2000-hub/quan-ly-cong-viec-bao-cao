@@ -1,21 +1,20 @@
 export interface Theme { id: string; name: string; note: string; swatch: string[] }
-/** Màu chủ đạo kiểu ClickUp: [màu chính, màu đậm, màu nền nhạt, trắng] */
+/** Bảng màu pastel kẹo ngọt: [màu chính, màu đậm (chữ), màu nền nhạt, màu phụ cho dải chuyển] */
 export const THEMES: Theme[] = [
-  { id: 'purple', name: 'Tím ClickUp', note: 'Màu đặc trưng của ClickUp, có dải gradient hồng–tím–xanh.', swatch: ['#7b68ee', '#5b4bd1', '#f1effe', '#ffffff'] },
-  { id: 'black', name: 'Than chì', note: 'Mặc định của ClickUp: tối giản, chữ và nút màu than chì.', swatch: ['#292d34', '#111317', '#eef0f3', '#ffffff'] },
-  { id: 'blue', name: 'Xanh dương', note: 'Tươi, sáng, gần với Google và Microsoft.', swatch: ['#0091ff', '#0070c9', '#e8f4ff', '#ffffff'] },
-  { id: 'indigo', name: 'Chàm', note: 'Xanh tím đậm, mạnh và hiện đại.', swatch: ['#4a2fff', '#3a22d6', '#eeebff', '#ffffff'] },
-  { id: 'violet', name: 'Tím hoa cà', note: 'Tím magenta, nổi bật, sáng tạo.', swatch: ['#a43cb4', '#86298f', '#f8ecfa', '#ffffff'] },
-  { id: 'pink', name: 'Hồng', note: 'Trẻ trung, mềm mại, điểm nhấn rõ.', swatch: ['#e8459b', '#c42a7c', '#fdecf5', '#ffffff'] },
-  { id: 'orange', name: 'Cam', note: 'Năng lượng, nhiệt huyết, dễ thấy.', swatch: ['#f76808', '#d14f00', '#fff1e8', '#ffffff'] },
-  { id: 'teal', name: 'Xanh mòng két', note: 'Mát mắt, cân bằng, chuyên nghiệp.', swatch: ['#0f9fa6', '#0a7c82', '#e6f6f7', '#ffffff'] },
-  { id: 'mint', name: 'Xanh bạc hà', note: 'Tươi mới, gợi tăng trưởng.', swatch: ['#10a36f', '#0a8257', '#e7f7f0', '#ffffff'] },
+  { id: 'cotton', name: 'Kẹo bông', note: 'Tím oải hương pha hồng và xanh trời, dễ thương và nhiều màu nhất.', swatch: ['#9b7bff', '#6a4fe0', '#f1ecff', '#ff8fc1'] },
+  { id: 'strawberry', name: 'Kẹo dâu', note: 'Hồng dâu ngọt ngào, ấm áp và nổi bật.', swatch: ['#ff6fa5', '#d23d78', '#ffe9f2', '#ffb08f'] },
+  { id: 'mint', name: 'Kẹo bạc hà', note: 'Xanh bạc hà mát lành, tươi mới.', swatch: ['#2fc59a', '#13845f', '#e2f8f0', '#6cc7ff'] },
+  { id: 'peach', name: 'Kẹo đào', note: 'Cam đào dịu, vui tươi và ấm.', swatch: ['#ff8a65', '#cf5a33', '#fff0e9', '#ff7fae'] },
+  { id: 'sky', name: 'Bầu trời', note: 'Xanh trời trong, sáng và nhẹ nhàng.', swatch: ['#4fa8f7', '#1f72c4', '#e6f3ff', '#9b7bff'] },
+  { id: 'blueberry', name: 'Việt quất', note: 'Xanh tím việt quất, dịu mà vẫn rõ ràng.', swatch: ['#6f7cff', '#4450d8', '#ebedff', '#c77dff'] },
+  { id: 'grape', name: 'Kẹo nho', note: 'Tím nho mọng, hơi ngả hồng.', swatch: ['#b86bf0', '#8a3cc4', '#f6ebff', '#ff8fc1'] },
+  { id: 'soda', name: 'Soda chanh xanh', note: 'Xanh ngọc lam như soda, sạch và mát.', swatch: ['#22b8c4', '#0f8089', '#e1f7f8', '#7ee0b5'] },
 ];
-export const DEFAULT_THEME = 'purple';
+export const DEFAULT_THEME = 'cotton';
 export const themeScript = `try{var t=localStorage.getItem('theme');var ok=${JSON.stringify(THEMES.map((t) => t.id))};document.documentElement.dataset.theme=ok.indexOf(t)>-1?t:'${DEFAULT_THEME}'}catch(e){}`;
 
-/** Bảng màu phụ nhiều màu kiểu ClickUp, dùng cho biểu đồ và dự án. */
-export const MULTI = ['#4194f6', '#fc6d7b', '#078d3b', '#f76808', '#a43cb4', '#12b5cb', '#7b68ee', '#87909e'];
+/** Bảng màu kẹo ngọt nhiều màu (đủ đậm để đọc được), dùng cho biểu đồ, dự án và trạng thái. Không dùng sắc vàng. */
+export const MULTI = ['#9b7bff', '#ff6fa5', '#2fc59a', '#ff8a65', '#4fa8f7', '#c77dff', '#22b8c4', '#a3a9c2'];
 
 /** Màu của bảng màu đang dùng, dạng hex, để vẽ biểu đồ và xuất Word (không đọc được biến CSS). */
 export function accent(): { a: string; a2: string; tint: string; series: string[] } {

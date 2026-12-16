@@ -5,7 +5,7 @@ export function Ring({ pct, size = 96, color, track = 'var(--card)', text = 'var
   return (
     <svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={`${pct}%`}>
       <circle cx="50" cy="50" r={r} fill="none" stroke={track} strokeWidth="9" />
-      <circle cx="50" cy="50" r={r} fill="none" stroke={pct > 100 ? '#1f7a4d' : col} strokeWidth="9" strokeLinecap="round" strokeDasharray={`${(v / 100) * c} ${c}`} transform="rotate(-90 50 50)" />
+      <circle cx="50" cy="50" r={r} fill="none" stroke={pct > 100 ? '#13845f' : col} strokeWidth="9" strokeLinecap="round" strokeDasharray={`${(v / 100) * c} ${c}`} transform="rotate(-90 50 50)" />
       <text x="50" y="57" textAnchor="middle" fontSize="20" fontWeight="650" fill={text}>{pct}%</text>
     </svg>
   );

@@ -34,7 +34,8 @@ export async function reportToDocx(m: ReportModel): Promise<Blob> {
   });
   const nb = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
   const nob = { top: nb, bottom: nb, left: nb, right: nb, insideHorizontal: nb, insideVertical: nb };
-  const AC = accent(); const hx = (c: string) => c.replace('#', '').toUpperCase(); const head = formal ? 'EEF0F3' : hx(AC.a);
+  const AC = accent(); const hx = (c: string) => c.replace('#', '').toUpperCase(); const mixW = (c: string, w: number) => { const n = parseInt(c.slice(1), 16); return [16, 8, 0].map((sh) => Math.round(((n >> sh) & 255) * (1 - w) + 255 * w).toString(16).padStart(2, '0')).join('').toUpperCase(); };
+  const head = formal ? 'EEF0F3' : mixW(AC.a, 0.62);
   const cell = (t: unknown, o: { b?: boolean; h?: boolean; al?: PO['al']; w?: number; span?: number; fill?: string } = {}) => new TableCell({
     children: [P(tr(t, { b: o.b, sz: 24 }), { after: 40, al: o.al })], columnSpan: o.span,
     shading: o.h || o.fill ? { type: ShadingType.CLEAR, fill: o.fill || head, color: 'auto' } : undefined,

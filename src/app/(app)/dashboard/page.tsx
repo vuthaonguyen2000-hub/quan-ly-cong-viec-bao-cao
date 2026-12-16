@@ -1,9 +1,9 @@
 'use client';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { Plus } from 'lucide-react';
+import { Check, FileText, FolderPlus, PenLine, Plus } from 'lucide-react';
 import { useData } from '@/components/data';
-import { TaskForm } from '@/components/forms';
+import { ProjectForm, TaskForm } from '@/components/forms';
 import { Bar, Chip, Empty, projColor } from '@/components/ui';
 import { addDays, neighbour, period, today, vn, vns } from '@/lib/dates';
 import { goalPct, isLate, projectProgress } from '@/lib/report';
@@ -12,7 +12,8 @@ import { Ring } from '@/components/charts';
 import { Seed } from '@/components/seed';
 
 export default function Dashboard() {
-  const { tasks, projects, goals, session, profile } = useData();
+  const { tasks, projects, goals, session, profile, save, toast, can } = useData();
+  const [newProj, setNewProj] = useState(false);
   const [mine, setMine] = useState(true);
   const [edit, setEdit] = useState<Task | null | undefined>(undefined);
   const uid = session?.user.id;
@@ -46,11 +47,14 @@ export default function Dashboard() {
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
           <div className="seg"><button type="button" className={mine ? 'on' : ''} onClick={() => setMine(true)}>Của tôi</button><button type="button" className={!mine ? 'on' : ''} onClick={() => setMine(false)}>Cả nhóm</button></div>
-          <Link href="/daily" className="btn gold">Nhập liệu hôm nay</Link>
-          <Link href="/reports" className="btn">Lập báo cáo</Link>
-          <button type="button" className="btn pri" onClick={() => setEdit(null)}><Plus size={17} />Công việc</button>
         </div>
       </div>
+      <section className="quick noprint" aria-label="Thao tác nhanh">
+        <Link href="/daily" className="qt" style={{ ['--c' as string]: '#ff6fa5' }}><i><PenLine size={20} /></i><span><b>Nhập liệu hôm nay</b><em>Gõ tự do, tự phân loại</em></span></Link>
+        {can('member') && <button type="button" className="qt" style={{ ['--c' as string]: '#2fc59a' }} onClick={() => setEdit(null)}><i><Plus size={20} strokeWidth={2.6} /></i><span><b>Thêm công việc</b><em>Một đầu việc mới</em></span></button>}
+        {can('member') && <button type="button" className="qt" style={{ ['--c' as string]: '#ff8a65' }} onClick={() => setNewProj(true)}><i><FolderPlus size={20} /></i><span><b>Thêm dự án</b><em>Nhóm nhiều công việc</em></span></button>}
+        <Link href="/reports" className="qt" style={{ ['--c' as string]: '#9b7bff' }}><i><FileText size={20} /></i><span><b>Lập báo cáo</b><em>12 mẫu trong kho</em></span></Link>
+      </section>
       <section className="stats">
         <div className="stat"><span>Hoàn thành tuần này</span><strong>{w}</strong><em className={d > 0 ? 'up' : d < 0 ? 'down' : ''}>{d >= 0 ? '+' : '−'}{Math.abs(d)} so với tuần trước</em></div>
         <div className="stat"><span>Hoàn thành tháng này</span><strong>{dn(mo.s, mo.e)}</strong><em>{mo.label}</em></div>
@@ -76,7 +80,10 @@ export default function Dashboard() {
             {watch.map((t) => (
               <li key={t.id} onClick={() => setEdit(t)} style={{ cursor: 'pointer', display: 'flex', justifyContent: 'space-between', gap: 12, padding: '11px 0' }}>
                 <span style={{ display: 'grid', gap: 3 }}><span style={{ fontWeight: 500, fontSize: 14 }}>{t.title}</span><Chip name={pmap[t.project_id || '']?.name || 'Việc chung'} color={projColor(pmap[t.project_id || ''])} /></span>
-                <span className="small" style={{ textAlign: 'right', whiteSpace: 'nowrap', color: isLate(t) ? 'var(--red)' : 'var(--mute)', fontWeight: 500 }}>{isLate(t) ? 'Trễ · ' : ''}{vn(t.due_date)}</span>
+                <span style={{ display: 'flex', gap: 10, alignItems: 'center', flex: 'none' }}>
+                  <span className="small" style={{ textAlign: 'right', whiteSpace: 'nowrap', color: isLate(t) ? 'var(--red)' : 'var(--mute)', fontWeight: 500 }}>{isLate(t) ? 'Trễ · ' : ''}{vn(t.due_date)}</span>
+                  {can('member') && <button type="button" className="act ok" title="Đánh dấu xong" onClick={(e) => { e.stopPropagation(); save('tasks', { id: t.id, status: 'done', done_date: t0, progress: 100 }); toast(`Đã hoàn thành “${t.title}”`); }}><Check size={14} strokeWidth={2.6} />Xong</button>}
+                </span>
               </li>))}
           </ul> : <p className="mute">Không có việc trễ hay sắp đến hạn trong 7 ngày.</p>}
         </div>
@@ -95,6 +102,7 @@ export default function Dashboard() {
         </div>
       </div>
       {edit !== undefined && <TaskForm task={edit} onClose={() => setEdit(undefined)} />}
+      {newProj && <ProjectForm onClose={() => setNewProj(false)} />}
     </>
   );
 }

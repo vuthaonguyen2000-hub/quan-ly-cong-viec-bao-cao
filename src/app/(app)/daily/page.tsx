@@ -8,7 +8,8 @@ import { configured, sb } from '@/lib/supabase';
 import type { Goal, Task } from '@/lib/types';
 
 const ORDER: Kind[] = ['done', 'doing', 'plan', 'issue', 'goal', 'note'];
-const KCOLOR: Record<Kind, string> = { done: '#078d3b', doing: '#4194f6', plan: '#12b5cb', issue: '#e5383b', goal: '#a43cb4', note: '#87909e' };
+const KCOLOR: Record<Kind, string> = { done: '#2fc59a', doing: '#4fa8f7', plan: '#22b8c4', issue: '#ff5c8a', goal: '#b86bf0', note: '#a3a9c2' };
+const KDEEP: Record<Kind, string> = { done: '#13845f', doing: '#1f72c4', plan: '#0f8089', issue: '#d23d63', goal: '#8a3cc4', note: '#5d6480' };
 const DEST: Record<Kind, string> = { done: 'Đánh dấu hoàn thành trong Công việc', doing: 'Cập nhật tiến độ trong Công việc', plan: 'Thêm vào việc sắp làm', issue: 'Ghi vướng mắc vào công việc', goal: 'Cộng vào thực đạt của KPI', note: 'Chỉ lưu vào nhật ký' };
 const SAMPLE = `- Từ 8h30 làm báo cáo giao ban tuần, xong lúc 11h
 - Hôm qua đã xong dự thảo quy chế ký số, gửi phòng Pháp chế góp ý
@@ -119,7 +120,7 @@ export default function Daily() {
                 {list.map((it) => { const t = tmap[it.taskId]; return (
                   <div key={it.key} className="mb-row">
                     <textarea className="mb-title" rows={1} value={it.title} onChange={(e) => patch(it.key, { title: e.target.value.replace(/\n/g, " ") })} aria-label="Nội dung" />
-                    <label className="mb-status" style={{ background: KCOLOR[it.kind] }}>{KIND[it.kind]}
+                    <label className="mb-status" style={{ background: `color-mix(in srgb, ${KCOLOR[it.kind]} 24%, var(--panel))`, color: KDEEP[it.kind] }}>{KIND[it.kind]}
                       <select value={it.kind} onChange={(e) => patch(it.key, { kind: e.target.value as Kind })} aria-label="Loại">{ORDER.map((o) => <option key={o} value={o}>{KIND[o]}</option>)}</select>
                     </label>
                     <div className="mb-cell">
@@ -165,7 +166,7 @@ export default function Daily() {
                     <div key={e.id} className="tl-entry">
                       {e.user_id !== uid && <span className="small mute">{names[e.user_id] || ''}</span>}
                       {(e.summary || []).map((s, i) => (
-                        <div key={i} className="tl-item"><i style={{ background: KCOLOR[s.kind] }} /><span>{s.title}</span>{s.start && <em><Clock size={12} />{s.start}</em>}<b style={{ color: KCOLOR[s.kind] }}>{KIND[s.kind]}</b></div>))}
+                        <div key={i} className="tl-item"><i style={{ background: KCOLOR[s.kind] }} /><span>{s.title}</span>{s.start && <em><Clock size={12} />{s.start}</em>}<b style={{ color: KDEEP[s.kind] }}>{KIND[s.kind]}</b></div>))}
                     </div>))}
                 </div>
               </li>))}

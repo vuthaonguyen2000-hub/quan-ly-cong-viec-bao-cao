@@ -222,7 +222,7 @@ table.list tr.grp td { background: var(--panel); padding: 16px 14px 8px; border-
 .toast button { background: transparent; color: #e6c27a; border: 0; min-height: 30px; padding: 0 4px; font-weight: 600; }
 
 /* report builder */
-.rep { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 24px; align-items: start; }
+.rep { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; align-items: start; }
 .ctrl { display: grid; gap: 16px; position: sticky; top: 16px; }
 .desk { background: light-dark(#ebe9e3, #181b20); border-radius: var(--r); padding: clamp(8px, 2.4vw, 36px); }
 @media (max-width: 1100px) { .rep { grid-template-columns: minmax(0, 1fr); } .ctrl { position: static; } }

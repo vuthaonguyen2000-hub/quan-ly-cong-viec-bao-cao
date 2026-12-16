@@ -20,7 +20,7 @@ async function svgToPng(id: string, w: number, h: number): Promise<Uint8Array | 
 
 export async function reportToDocx(m: ReportModel): Promise<Blob> {
   const formal = m.style === 'formal';
-  const F = formal ? 'Times New Roman' : 'Arial';
+  const F = formal ? 'Times New Roman' : 'SVN-Gilroy';
   const on = (k: string) => m.secs.includes(k as never);
   const C = AlignmentType.CENTER, J = AlignmentType.JUSTIFIED;
   type RO = { b?: boolean; i?: boolean; sz?: number; c?: string };

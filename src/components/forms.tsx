@@ -1,4 +1,5 @@
 'use client';
+import { draftFromText, type ProjectDraft } from '@/lib/normalize';
 import { useState } from 'react';
 import { useData } from './data';
 import { Modal } from './ui';
@@ -70,6 +71,20 @@ export function ProjectForm({ project, onClose, onSaved }: { project?: Project |
   const set = (k: keyof Project, v: unknown) => setF((x) => ({ ...x, [k]: v }));
   const nTasks = project ? tasks.filter((t) => t.project_id === project.id).length : 0;
   const ro = !can('member');
+  const [quick, setQuick] = useState(''); const [busy, setBusy] = useState(false); const [note, setNote] = useState('');
+  async function autofill() {
+    if (!quick.trim()) return;
+    setBusy(true); setNote('');
+    let d: ProjectDraft = draftFromText(quick), how = 'Đã tự phân loại và chuẩn hóa văn phong. Bạn xem lại trước khi lưu.';
+    try {
+      const r = await fetch('/api/project-ai', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: quick }) });
+      if (r.ok) { const j = await r.json(); if (j.draft) { d = { ...d, ...j.draft }; how = 'AI đã viết lại theo văn phong hành chính và phân loại. Bạn xem lại trước khi lưu.'; } }
+    } catch { /* dùng bản tự xử lý */ }
+    const tags = [...new Set([d.category, ...String(d.tags || '').split(',').map((x) => x.trim())].filter(Boolean))].join(', ');
+    setF((x) => ({ ...x, name: d.name || x.name, description: d.description || x.description, outcomes: d.outcomes || x.outcomes, unit: d.unit || x.unit, code: d.code || x.code,
+      start_date: d.start_date || x.start_date, end_date: d.end_date || x.end_date, priority: d.priority || x.priority, status: isNew ? d.status || x.status : x.status, tags }));
+    setNote(how + ' Lĩnh vực: ' + d.category + '.'); setBusy(false);
+  }
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     const row = { ...f, name: (f.name || '').trim(), start_date: f.start_date || null, end_date: f.end_date || null, owner_id: f.owner_id || null, progress: Number(f.progress) || 0 };
@@ -81,7 +96,15 @@ export function ProjectForm({ project, onClose, onSaved }: { project?: Project |
     <Modal title={isNew ? 'Thêm dự án' : 'Sửa dự án'} onClose={onClose}>
       <form onSubmit={submit}>
         <fieldset disabled={ro} style={{ border: 0, padding: 0, margin: 0, display: 'grid', gap: 14 }}>
-          <label className="field">Tên dự án / nhiệm vụ<input required autoFocus value={f.name || ''} onChange={(e) => set('name', e.target.value)} /></label>
+          {!ro && <div style={{ display: 'grid', gap: 8, background: 'var(--pale)', border: '1px solid color-mix(in srgb, var(--gold) 25%, transparent)', borderRadius: 10, padding: 14 }}>
+            <label className="field">Nhập nhanh bằng lời (tùy ý, không cần đúng mẫu)
+              <textarea rows={3} autoFocus={isNew} value={quick} onChange={(e) => setQuick(e.target.value)} placeholder={'Ví dụ: làm app ký số cho p. pháp chế, gấp, từ 1/1 đến 30/6/2027, mục tiêu giảm 40% thời gian duyệt hồ sơ'} /></label>
+            <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+              <button type="button" className="btn sm gold" disabled={busy || !quick.trim()} onClick={autofill}>{busy ? 'Đang xử lý…' : 'Tự điền và chuẩn hóa'}</button>
+              <span className="small" style={{ color: 'var(--paleink)' }}>{note || 'Tự phân loại lĩnh vực, tách ngày, mức ưu tiên và viết lại theo văn phong hành chính.'}</span>
+            </div>
+          </div>}
+          <label className="field">Tên dự án / nhiệm vụ<input required value={f.name || ''} onChange={(e) => set('name', e.target.value)} /></label>
           <div className="grid2">
             <label className="field">Mã dự án<input value={f.code || ''} onChange={(e) => set('code', e.target.value)} placeholder="DA-2026-01" /></label>
             <label className="field">Đơn vị / đối tác<input value={f.unit || ''} onChange={(e) => set('unit', e.target.value)} /></label>
@@ -98,7 +121,7 @@ export function ProjectForm({ project, onClose, onSaved }: { project?: Project |
             <button type="button" key={c} onClick={() => set('color', c)} aria-label={'Màu ' + c} style={{ width: 34, height: 34, borderRadius: 8, background: c, border: f.color === c ? '3px solid var(--ink)' : '3px solid transparent' }} />))}</div></div>
           <label className="field">Mô tả, mục tiêu<textarea rows={2} value={f.description || ''} onChange={(e) => set('description', e.target.value)} /></label>
           <label className="field">Kết quả, thành tựu nổi bật (mỗi dòng một ý)<textarea rows={3} value={f.outcomes || ''} onChange={(e) => set('outcomes', e.target.value)} placeholder="Giảm 40% thời gian phê duyệt hồ sơ" /></label>
-          <label className="field">Từ khóa, kỹ năng (cách nhau dấu phẩy)<input value={f.tags || ''} onChange={(e) => set('tags', e.target.value)} /></label>
+          <label className="field">Lĩnh vực, từ khóa (cách nhau dấu phẩy)<input value={f.tags || ''} onChange={(e) => set('tags', e.target.value)} /></label>
           <label className="check"><input type="checkbox" checked={!!f.in_portfolio} onChange={(e) => set('in_portfolio', e.target.checked)} />Đưa vào portfolio</label>
         </fieldset>
         <div className="mf">

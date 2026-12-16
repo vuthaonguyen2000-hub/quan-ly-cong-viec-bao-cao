@@ -15,14 +15,14 @@ export function delta(a: number | null, b: number | null, unit = '') {
 export function ReportDocument({ m }: { m: ReportModel }) {
   const on = (k: string) => m.secs.includes(k as never);
   const formal = m.style === 'formal';
-  let n = 0; const H = (t: string) => <h3>{ROMAN[n++]}. {t}</h3>;
+  let n = 0; const H = (t: string) => formal ? <h3>{ROMAN[n++]}. {t}</h3> : <h3><span className="num">{pad(++n)}</span>{t}</h3>;
   const groups: Record<string, ReportModel['done']> = {};
   m.done.forEach((t) => { (groups[t.group] = groups[t.group] || []).push(t); });
   const d = new Date(m.generatedAt);
   let i = 0;
   return (
     <article className={'paper ' + m.style} id="report-paper">
-      {on('cover') && (
+      {on('cover') && (formal ? (
         <section className="cover">
           <div className="cu">{m.header.parent && <span>{m.header.parent}</span>}<b>{m.header.unit}</b></div>
           <div>
@@ -39,7 +39,24 @@ export function ReportDocument({ m }: { m: ReportModel }) {
           </div>
           <div>{m.header.place ? m.header.place + ', ' : ''}tháng {pad(d.getMonth() + 1)} năm {d.getFullYear()}</div>
         </section>
-      )}
+      ) : (
+        <section className="cover">
+          <div className="deco" /><div className="deco2" />
+          <div className="band"><div className="org">{m.header.parent && <small>{m.header.parent}</small>}{m.header.unit || 'Đơn vị công tác'}</div><span className="tag">Báo cáo {m.period.unit}</span></div>
+          <div className="mid">
+            <div className="kind">Báo cáo kết quả</div>
+            <h1>{m.header.title}</h1>
+            <div className="orn" />
+            <div className="per">{m.period.label}</div>
+            {m.header.scope && <div className="scope">{m.header.scope}</div>}
+          </div>
+          <div className="meta">
+            <div><span>Kính gửi</span><b>{m.header.recipient}</b></div>
+            <div><span>Người báo cáo</span><b>{m.header.author || '—'}</b>{m.header.position && <div className="note" style={{ fontSize: '0.9em' }}>{m.header.position}</div>}</div>
+            <div><span>Ngày lập</span><b>{pad(d.getDate())}/{pad(d.getMonth() + 1)}/{d.getFullYear()}</b>{m.header.place && <div className="note" style={{ fontSize: '0.9em' }}>{m.header.place}</div>}</div>
+          </div>
+        </section>
+      ))}
       <div className="hd"><div className="u">{m.header.parent && <small>{m.header.parent}</small>}{m.header.unit || 'Đơn vị công tác'}</div><div className="dt">{dateLine(m)}</div></div>
       <h1 className="t">{m.header.title}</h1>
       <div className="sub">{m.period.label}</div>

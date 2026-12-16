@@ -9,13 +9,13 @@ export function Ring({ pct, size = 96, color = '#c09033', track = 'var(--card)',
   );
 }
 
-const FONT = 'Inter, Arial, sans-serif';
-export const palette = (formal: boolean) => formal ? ['#111111', '#6b6b6b', '#a8a8a8', '#dddddd'] : ['#cfa22e', '#1a1408', '#c62845', '#e6dcc0'];
+const RFONT = (formal: boolean) => formal ? 'Times New Roman, serif' : 'SVN-Gilroy, Plus Jakarta Sans, Arial, sans-serif';
+export const palette = (formal: boolean) => formal ? ['#111111', '#6b6b6b', '#a8a8a8', '#dddddd'] : ['#b8862b', '#14161a', '#c8283f', '#e4ddcc'];
 
 export function Donut({ id, data, formal }: { id?: string; data: [string, number][]; formal: boolean }) {
   const C = palette(formal); const tot = data.reduce((s, x) => s + x[1], 0); const r = 62, c = 2 * Math.PI * r; let off = 0;
   return (
-    <svg id={id} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 190" width="320" height="190" fontFamily={FONT} style={{ width: '100%', height: 'auto' }}>
+    <svg id={id} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 190" width="320" height="190" fontFamily={RFONT(formal)} style={{ width: '100%', height: 'auto' }}>
       <rect width="320" height="190" fill="#fff" />
       {tot ? data.map(([l, n], i) => { if (!n) return null; const len = (n / tot) * c; const el = <circle key={l} cx="90" cy="95" r={r} fill="none" stroke={C[i]} strokeWidth="26" strokeDasharray={`${len} ${c - len}`} strokeDashoffset={-off} transform="rotate(-90 90 95)" />; off += len; return el; })
         : <circle cx="90" cy="95" r={r} fill="none" stroke="#eee" strokeWidth="26" />}
@@ -30,7 +30,7 @@ export function Bars({ id, data, formal }: { id?: string; data: { l: string; n: 
   const W = 420, H = 190, top = 22, bottom = 28, n = data.length || 1, bw = (W - 20) / n, mx = Math.max(1, ...data.map((d) => d.n));
   const fill = formal ? '#333' : '#cfa22e';
   return (
-    <svg id={id} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${W} ${H}`} width={W} height={H} fontFamily={FONT} style={{ width: '100%', height: 'auto' }}>
+    <svg id={id} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${W} ${H}`} width={W} height={H} fontFamily={RFONT(formal)} style={{ width: '100%', height: 'auto' }}>
       <rect width={W} height={H} fill="#fff" />
       <line x1="10" x2={W - 10} y1={H - bottom} y2={H - bottom} stroke="#111" strokeWidth="1.5" />
       {data.map((d, i) => { const h = (d.n / mx) * (H - top - bottom); const x = 10 + i * bw + bw * 0.19; return (

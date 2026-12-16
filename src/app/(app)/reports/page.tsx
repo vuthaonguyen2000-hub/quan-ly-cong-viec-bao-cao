@@ -10,7 +10,7 @@ import { addDays, period, PT, shiftAnchor, today, type PeriodType } from '@/lib/
 import { sb } from '@/lib/supabase';
 import { downloadBlob, reportToDocx } from '@/lib/docx';
 
-const DEF: ReportOptions = { type: 'month', anchor: today(), from: addDays(today(), -13), to: today(), projectId: 'all', userId: 'all', style: 'formal', secs: Object.keys(SECS) as SecKey[] };
+const DEF: ReportOptions = { type: 'month', anchor: today(), from: addDays(today(), -13), to: today(), projectId: 'all', userId: 'all', style: 'modern', secs: Object.keys(SECS) as SecKey[] };
 
 function Builder() {
   const { tasks, projects, goals, ws, profile, names, members, session, toast, can } = useData();
@@ -94,7 +94,7 @@ function Builder() {
             : <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}><button type="button" className="btn ghost" style={{ padding: 0, width: 44 }} aria-label="Kỳ trước" onClick={() => set({ anchor: shiftAnchor(o.type, P.s, -1) })}><ChevronLeft /></button><strong style={{ flex: 1, textAlign: 'center' }}>{P.label}</strong><button type="button" className="btn ghost" style={{ padding: 0, width: 44 }} aria-label="Kỳ sau" onClick={() => set({ anchor: shiftAnchor(o.type, P.s, 1) })}><ChevronRight /></button></div>}
           <label className="field">Dự án<select value={o.projectId} onChange={(e) => set({ projectId: e.target.value })}><option value="all">Tất cả dự án</option>{projects.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
           <label className="field">Người<select value={o.userId} onChange={(e) => set({ userId: e.target.value })}><option value="all">Cả nhóm</option>{members.map((x) => <option key={x.user_id} value={x.user_id}>{x.profile?.full_name || x.profile?.email}{x.user_id === session?.user.id ? ' (tôi)' : ''}</option>)}</select></label>
-          <label className="field">Mẫu trình bày<select value={o.style} onChange={(e) => set({ style: e.target.value as 'formal' | 'modern' })}><option value="formal">Hành chính (Times, đen trắng)</option><option value="modern">Hiện đại (vàng kim)</option></select></label>
+          <label className="field">Mẫu trình bày<select value={o.style} onChange={(e) => set({ style: e.target.value as 'formal' | 'modern' })}><option value="modern">Hiện đại (chữ SVN-Gilroy)</option><option value="formal">Hành chính (Times New Roman, theo NĐ 30)</option></select></label>
           <div><b className="small">Các phần trong báo cáo</b>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px 10px', marginTop: 6 }}>{(Object.keys(SECS) as SecKey[]).map((k) => <label key={k} className="check small" style={{ fontWeight: 500 }}><input type="checkbox" checked={o.secs.includes(k)} onChange={(e) => set({ secs: e.target.checked ? [...o.secs, k] : o.secs.filter((x) => x !== k) })} />{SECS[k]}</label>)}</div></div>
           <label className="field">Nhận định chung (tự sinh, có thể sửa)<textarea rows={6} value={m.summary} onChange={(e) => editNotes({ summary: e.target.value === m.autoSummary ? '' : e.target.value })} /></label>

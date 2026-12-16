@@ -2,15 +2,16 @@
 import Link from 'next/link';
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { ChevronLeft, ChevronRight, FileDown, History, Printer, Save, Sparkles } from 'lucide-react';
+import { AlertTriangle, CalendarRange, ChevronLeft, ChevronRight, Clock, FileDown, FileStack, Flag, Gauge, History, NotebookPen, Presentation, Printer, Save, Scale, Sparkles, Target, UserRound, Users } from 'lucide-react';
 import { useData } from '@/components/data';
 import { ReportDocument } from '@/components/report-doc';
-import { buildReport, SECS, type ReportOptions, type SecKey } from '@/lib/report';
+import { buildReport, KINDS, SECS, type DailyLog, type KindKey, type ReportOptions, type SecKey } from '@/lib/report';
 import { addDays, period, PT, shiftAnchor, today, type PeriodType } from '@/lib/dates';
 import { sb } from '@/lib/supabase';
 import { downloadBlob, reportToDocx } from '@/lib/docx';
 
-const DEF: ReportOptions = { type: 'month', anchor: today(), from: addDays(today(), -13), to: today(), projectId: 'all', userId: 'all', style: 'modern', secs: Object.keys(SECS) as SecKey[] };
+const DEF: ReportOptions = { type: 'month', anchor: today(), from: addDays(today(), -13), to: today(), projectId: 'all', userId: 'all', style: 'modern', secs: [...KINDS.periodic.secs] as SecKey[], kind: 'periodic' };
+const KICON: Record<KindKey, typeof FileStack> = { periodic: FileStack, exec: Presentation, status: Gauge, variance: Scale, kpi: Target, workload: Users, timesheet: Clock, risk: AlertTriangle, weekly: NotebookPen, plan: CalendarRange, closure: Flag, personal: UserRound };
 
 function Builder() {
   const { tasks, projects, goals, ws, profile, names, members, session, toast, can } = useData();
@@ -19,6 +20,7 @@ function Builder() {
   const [notes, setNotes] = useState<{ id?: string; summary: string; proposals: string }>({ summary: '', proposals: '' });
   const [busy, setBusy] = useState('');
   const [ai, setAi] = useState(false);
+  const [logs, setLogs] = useState<DailyLog[]>([]);
   const loaded = useRef(false);
 
   useEffect(() => {
@@ -27,7 +29,7 @@ function Builder() {
     fetch('/api/summary').then((r) => r.ok && r.json()).then((j) => setAi(!!j?.enabled)).catch(() => {});
     loaded.current = true;
   }, [sp]);
-  useEffect(() => { if (loaded.current) localStorage.setItem('repopt', JSON.stringify({ type: o.type, style: o.style, secs: o.secs, userId: o.userId })); }, [o]);
+  useEffect(() => { if (loaded.current) localStorage.setItem('repopt', JSON.stringify({ type: o.type, style: o.style, secs: o.secs, userId: o.userId, kind: o.kind })); }, [o]);
 
   const P = period(o.type, o.anchor, o.from, o.to);
   const key = `${o.type}|${P.s}|${o.projectId}|${o.userId}`;
@@ -60,7 +62,17 @@ function Builder() {
     }, 700);
   }
 
-  const m = useMemo(() => buildReport(o, { tasks, projects, goals, workspace: ws, profile, names, notes }), [o, tasks, projects, goals, ws, profile, names, notes]);
+  useEffect(() => {
+    if (!ws || !o.secs.includes('log')) return; let alive = true;
+    sb().from('daily_entries').select('entry_date, user_id, summary').eq('workspace_id', ws.id).gte('entry_date', P.s).lte('entry_date', P.e).order('entry_date').then(({ data }) => { if (alive) setLogs((data as DailyLog[]) || []); });
+    return () => { alive = false; };
+  }, [ws, P.s, P.e, o.secs]);
+  const m = useMemo(() => buildReport(o, { tasks, projects, goals, workspace: ws, profile, names, notes, logs }), [o, tasks, projects, goals, ws, profile, names, notes, logs]);
+  const pickKind = (k: KindKey) => {
+    const extra: Partial<ReportOptions> = k === 'personal' ? { userId: session?.user.id || 'all' } : k === 'closure' && o.projectId === 'all' && projects[0] ? { projectId: projects[0].id, type: 'year' } : k === 'weekly' ? { type: 'week', anchor: today() } : {};
+    setO((x) => ({ ...x, kind: k, secs: [...KINDS[k].secs] as SecKey[], ...extra }));
+  };
+  const kind = (o.kind || 'periodic') as KindKey;
   const fname = (ext: string) => `${m.header.title} - ${m.period.label.replace(/[\/:]/g, '-')}.${ext}`;
 
   async function docx() { setBusy('docx'); try { downloadBlob(await reportToDocx(m), fname('docx')); } catch (e) { toast('Không tạo được Word: ' + (e as Error).message); } setBusy(''); }
@@ -84,11 +96,25 @@ function Builder() {
   return (
     <>
       <div className="pagehead">
-        <div><h1>Lập báo cáo</h1><p>Chọn kỳ và phạm vi; báo cáo tự tổng hợp từ dự án, công việc và KPI.</p></div>
+        <div><h1>Báo cáo</h1><p>Chọn mẫu trong kho báo cáo, chọn kỳ và phạm vi; nội dung tự tổng hợp từ dự án, công việc, KPI và nhật ký.</p></div>
         <Link href="/reports/history" className="btn ghost"><History size={18} />Lịch sử báo cáo</Link>
       </div>
+      <section className="lib noprint" aria-label="Kho báo cáo">
+        <div className="ch"><h2>Kho báo cáo</h2><span className="small mute">{Object.keys(KINDS).length} mẫu · chọn một mẫu, hệ thống tự dựng cấu trúc</span></div>
+        <div className="lib-grid">
+          {(Object.keys(KINDS) as KindKey[]).map((k) => { const I = KICON[k]; return (
+            <button type="button" key={k} className={'lib-card' + (kind === k ? ' on' : '')} onClick={() => pickKind(k)} aria-pressed={kind === k}>
+              <span className="lib-ic"><I size={18} /></span>
+              <strong>{KINDS[k].name}</strong>
+              <span className="small mute">{KINDS[k].desc}</span>
+              <em>{KINDS[k].for}</em>
+            </button>); })}
+        </div>
+      </section>
       <div className="rep">
         <aside className="ctrl noprint">
+          <div className="lib-cur"><span className="small mute">Đang lập</span><strong>{KINDS[kind].name}</strong></div>
+          {kind === 'closure' && o.projectId === 'all' && <p className="small" style={{ color: 'var(--red)', margin: 0 }}>Báo cáo tổng kết cần chọn một dự án cụ thể ở ô Dự án.</p>}
           <div className="seg" role="group" aria-label="Chu kỳ">{(Object.keys(PT) as PeriodType[]).map((k) => <button type="button" key={k} className={o.type === k ? 'on' : ''} onClick={() => set({ type: k, anchor: today() })}>{PT[k]}</button>)}</div>
           {o.type === 'custom' ? <div className="grid2"><label className="field">Từ ngày<input type="date" value={o.from} onChange={(e) => set({ from: e.target.value })} /></label><label className="field">Đến ngày<input type="date" value={o.to} onChange={(e) => set({ to: e.target.value })} /></label></div>
             : <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}><button type="button" className="btn ghost" style={{ padding: 0, width: 44 }} aria-label="Kỳ trước" onClick={() => set({ anchor: shiftAnchor(o.type, P.s, -1) })}><ChevronLeft /></button><strong style={{ flex: 1, textAlign: 'center' }}>{P.label}</strong><button type="button" className="btn ghost" style={{ padding: 0, width: 44 }} aria-label="Kỳ sau" onClick={() => set({ anchor: shiftAnchor(o.type, P.s, 1) })}><ChevronRight /></button></div>}
@@ -102,7 +128,7 @@ function Builder() {
             {ai && <button type="button" className="btn sm gold" disabled={!!busy} onClick={aiWrite}><Sparkles size={16} />{busy === 'ai' ? 'Đang viết…' : 'AI viết nhận định'}</button>}
             {notes.summary && <button type="button" className="btn sm ghost" onClick={() => editNotes({ summary: '' })}>Dùng bản tự sinh</button>}
           </div>
-          <label className="field">Đề xuất, kiến nghị (mỗi dòng một ý)<textarea rows={3} value={notes.proposals} onChange={(e) => editNotes({ proposals: e.target.value })} placeholder="Ví dụ: Đề nghị bổ sung 01 nhân sự cho dự án CRM" /></label>
+          <label className="field">{kind === 'closure' ? 'Bài học kinh nghiệm, kiến nghị' : 'Đề xuất, kiến nghị'} (mỗi dòng một ý)<textarea rows={3} value={notes.proposals} onChange={(e) => editNotes({ proposals: e.target.value })} placeholder="Ví dụ: Đề nghị bổ sung 01 nhân sự cho dự án CRM" /></label>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <button type="button" className="btn pri" onClick={pdf}><Printer size={18} />In / Xuất PDF</button>
             <button type="button" className="btn" disabled={!!busy} onClick={docx}><FileDown size={18} />{busy === 'docx' ? 'Đang tạo…' : 'Xuất Word'}</button>

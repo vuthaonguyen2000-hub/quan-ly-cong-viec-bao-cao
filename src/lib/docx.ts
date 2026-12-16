@@ -52,7 +52,7 @@ export async function reportToDocx(m: ReportModel): Promise<Blob> {
   if (on('cover')) {
     if (h.parent) ch.push(P(tr(h.parent.toUpperCase()), { al: C, after: 0 }));
     ch.push(P(tr((h.unit || '').toUpperCase(), { b: true }), { al: C, after: 2400 }));
-    ch.push(P(tr('BÁO CÁO', { b: true, c: formal ? undefined : hx(AC.a2), sz: 28 }), { al: C, after: 120 }));
+    ch.push(P(tr((m.kindName || 'Báo cáo').toUpperCase(), { b: true, c: formal ? undefined : hx(AC.a2), sz: 28 }), { al: C, after: 120 }));
     ch.push(P(tr(h.title.toUpperCase(), { b: true, sz: 44 }), { al: C, after: 240 }));
     ch.push(P(tr(m.period.label, { b: true, sz: 32 }), { al: C, after: 120 }));
     if (h.scope) ch.push(P(tr(h.scope), { al: C, after: 120 }));
@@ -71,12 +71,35 @@ export async function reportToDocx(m: ReportModel): Promise<Blob> {
   if (h.scope) ch.push(P(tr(h.scope), { al: C, after: 160 }));
   ch.push(P(tr('Kính gửi: ' + h.recipient), { al: C, after: 240 }));
 
+const row = (xs: unknown[], al: (PO['al'] | undefined)[] = []) => new TableRow({ children: xs.map((x, i) => cell(x, { al: al[i] })) });
+  if (on('closure')) {
+    H('Thông tin dự án');
+    const c = m.closure;
+    if (!c) note('Hãy chọn một dự án cụ thể để lập báo cáo tổng kết.');
+    else {
+      ch.push(new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: ([['Tên dự án', c.name + (c.code ? ` (${c.code})` : '')], ...(c.unit ? [['Đơn vị thực hiện', c.unit]] : []), ['Thời gian kế hoạch', `${vn(c.start) || '–'} → ${vn(c.end) || '–'}`], ['Hoàn thành thực tế', vn(c.actualEnd) || 'Chưa có'], ['Trạng thái · Tiến độ', `${c.status} · ${c.progress}%`], ['Khối lượng', `${c.doneAll}/${c.total} công việc hoàn thành${c.hours ? ` · ${fmtNum(c.hours)} giờ` : ''}`]] as string[][]).map(([a, b]) => new TableRow({ children: [cell(a, { b: true, w: 32 }), cell(b, { w: 68 })] })) }));
+      if (c.purpose) { ch.push(P(tr('Mục tiêu:', { b: true }), { before: 120 })); lines(c.purpose).forEach((x) => ch.push(P(x, { ind: true, al: J }))); }
+      if (c.outcomes) { ch.push(P(tr('Kết quả đầu ra:', { b: true }))); lines(c.outcomes).forEach((x) => bullet('', x.replace(/^[-•*]\s*/, ''))); }
+    }
+  }
   if (on('kpi')) {
     H('Tổng quan kết quả');
     ch.push(new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: [new TableRow({ children: ([[m.k.done, 'Việc hoàn thành'], [m.k.doing, 'Đang triển khai'], [m.k.late, 'Trễ hạn'], [m.k.rate === null ? '–' : m.k.rate + '%', 'Đúng hạn']] as [unknown, string][]).map(([v, l]) =>
       new TableCell({ width: { size: 25, type: WidthType.PERCENTAGE }, shading: formal ? undefined : { type: ShadingType.CLEAR, fill: hx(AC.tint), color: 'auto' }, children: [P(tr(v, { b: true, sz: 36 }), { al: C, after: 0, before: 80 }), P(tr(l, { sz: 22 }), { al: C, after: 80 })] })) })] }));
     ch.push(P('', { after: 60 }));
     lines(m.summary).forEach((x) => ch.push(P(x, { ind: true, al: J })));
+  }
+  if (on('hl') && m.hl) {
+    H('Điểm nổi bật');
+    ch.push(P(tr('Kết quả nổi bật', { b: true })));
+    if (m.hl.wins.length) m.hl.wins.forEach((x) => bullet('', x)); else note('Chưa có việc hoàn thành trong kỳ.');
+    ch.push(P(tr('Cần lãnh đạo lưu ý', { b: true }), { before: 80 }));
+    if (m.hl.risks.length) m.hl.risks.forEach((x) => bullet('', x)); else note('Không có rủi ro đáng kể.');
+  }
+  if (on('status') && m.status?.length) {
+    H('Tình trạng các dự án');
+    const HL = { good: 'Đúng tiến độ', risk: 'Có rủi ro', late: 'Chậm' };
+    ch.push(table(['Dự án', 'Tình trạng', 'Tiến độ', 'Kết thúc', 'Việc mở', 'Mốc tiếp theo'], [30, 14, 12, 12, 10, 22], m.status.map((x) => row([x.name, HL[x.health], x.progress + '%' + (x.expected !== null ? ` (KH ${x.expected}%)` : ''), vn(x.end) || '–', x.open + (x.late ? ` (${x.late} trễ)` : ''), x.next || '–'], [undefined, C, C, C, C]))));
   }
   if (on('cmp')) {
     H('So sánh với kỳ trước');
@@ -100,6 +123,32 @@ export async function reportToDocx(m: ReportModel): Promise<Blob> {
     H('Kết quả thực hiện chỉ tiêu');
     ch.push(table(['TT', 'Chỉ tiêu', 'Kế hoạch', 'Thực hiện', 'Tỷ lệ', 'Đánh giá'], [6, 38, 14, 14, 12, 16], m.goals.map((g, i) => new TableRow({ children: [cell(i + 1, { al: C }), cell(g.name + (g.unit ? ` (${g.unit})` : '')), cell(fmtNum(g.target), { al: C }), cell(fmtNum(g.actual), { al: C }), cell(g.pct + '%', { al: C }), cell(g.verdict, { al: C, b: true })] }))));
   }
+  if (on('gap') && m.gap?.length) {
+    H('Khoảng cách tới mục tiêu');
+    ch.push(table(['Chỉ tiêu', 'Mục tiêu', 'Đạt', 'Còn thiếu', 'Cần/tháng', 'Hạn'], [32, 13, 15, 13, 13, 14], m.gap.map((g) => row([g.name + (g.unit ? ` (${g.unit})` : ''), fmtNum(g.target), `${fmtNum(g.actual)} (${g.pct}%)`, g.gap ? fmtNum(g.gap) : 'Đã đạt', g.perMonth !== null ? fmtNum(g.perMonth) : '–', vn(g.end) || '–'], [undefined, C, C, C, C, C]))));
+  }
+  if (on('variance') && m.variance) {
+    const v = m.variance;
+    H('Chênh lệch kế hoạch – thực tế');
+    ch.push(P(`Trong kỳ có ${v.early} việc xong sớm hạn, ${v.ontime} việc đúng hạn, ${v.late} việc trễ hạn` + (v.avg !== null ? `; chênh lệch bình quân ${v.avg > 0 ? '+' : ''}${fmtNum(v.avg)} ngày.` : '.'), { ind: true, al: J }));
+    if (v.rows.length) ch.push(table(['TT', 'Công việc', 'Hạn kế hoạch', 'Hoàn thành', 'Chênh lệch'], [7, 43, 16, 16, 18], v.rows.map((x, i) => row([i + 1, x.title, vn(x.due), vn(x.done), x.diff === 0 ? 'Đúng hạn' : x.diff > 0 ? `Trễ ${x.diff} ngày` : `Sớm ${-x.diff} ngày`], [C, undefined, C, C, C]))));
+    if (v.overdue.length) { ch.push(P(tr('Công việc đang quá hạn:', { b: true }), { before: 120 })); v.overdue.forEach((x) => bullet('', `${x.title} – hạn ${vn(x.due)}, đã quá ${x.days} ngày.`)); }
+  }
+  if (on('people') && m.people) {
+    H('Khối lượng và hiệu suất nhân sự');
+    if (!m.people.length) note('Chưa có dữ liệu.');
+    else ch.push(table(['Thành viên', 'Đang giữ', 'Xong trong kỳ', 'Đúng hạn', 'Giờ làm', 'Trễ hạn'], [30, 14, 14, 14, 14, 14], m.people.map((x) => row([x.name, x.open, x.done, x.ontime === null ? '–' : x.ontime + '%', fmtNum(x.hours), x.late], [undefined, C, C, C, C, C]))));
+  }
+  if (on('time') && m.time) {
+    H('Thời gian làm việc');
+    if (!m.time.total) note('Chưa ghi nhận số giờ cho các việc hoàn thành trong kỳ.');
+    else {
+      ch.push(P(`Tổng thời gian ghi nhận: ${fmtNum(m.time.total)} giờ.`, { ind: true }));
+      ch.push(table(['Dự án', 'Số giờ', 'Tỷ trọng'], [60, 20, 20], m.time.byProject.map((x) => row([x.name, fmtNum(x.h), Math.round((x.h / m.time.total) * 100) + '%'], [undefined, C, C]))));
+      ch.push(P('', { after: 60 }));
+      ch.push(table(['Người thực hiện', 'Số giờ', 'Tỷ trọng'], [60, 20, 20], m.time.byPerson.map((x) => row([x.name, fmtNum(x.h), Math.round((x.h / m.time.total) * 100) + '%'], [undefined, C, C]))));
+    }
+  }
   if (on('done')) {
     H('Kết quả đạt được');
     if (!m.done.length) note('Không có công việc hoàn thành trong kỳ.');
@@ -115,9 +164,25 @@ export async function reportToDocx(m: ReportModel): Promise<Blob> {
     if (!m.doing.length) note('Không có công việc đang triển khai.');
     else ch.push(table(['TT', 'Nội dung công việc', 'Dự án', 'Tiến độ', 'Hạn'], [7, 40, 25, 12, 16], m.doing.map((t, i) => new TableRow({ children: [cell(i + 1, { al: C }), cell(t.title + (t.late ? ' (trễ hạn)' : '') + (t.who ? ` (${t.who})` : '')), cell(t.project), cell(t.progress + '%', { al: C }), cell(vn(t.due), { al: C })] }))));
   }
+  if (on('log') && m.log) {
+    H('Nhật ký làm việc');
+    const LK: Record<string, string> = { done: 'Xong', doing: 'Đang làm', plan: 'Kế hoạch', issue: 'Vướng', goal: 'KPI', note: 'Ghi chú' };
+    if (!m.log.length) note('Chưa có nhật ký nhập hằng ngày trong kỳ.');
+    else ch.push(table(['Ngày', 'Nội dung'], [18, 82], m.log.map((x) => new TableRow({ children: [cell(vn(x.date) + (x.who ? '\n' + x.who : ''), { al: C, b: true }), new TableCell({ children: x.items.map((it) => P([tr(`[${LK[it.kind] || ''}] `, { b: true, sz: 22 }), tr(it.title + (it.start ? ` (${it.start})` : ''), { sz: 24 })], { after: 20 })) })] }))));
+  }
+  if (on('risk') && m.risks) {
+    H('Danh sách rủi ro');
+    if (!m.risks.length) note('Không có rủi ro hoặc việc trễ hạn.');
+    else ch.push(table(['Mức độ', 'Rủi ro / vấn đề', 'Dự án', 'Phụ trách', 'Hạn'], [12, 40, 20, 14, 14], m.risks.map((x) => row([x.level, x.title + (x.text ? ': ' + x.text : ''), x.project, x.who || '–', vn(x.due) || '–'], [C, undefined, undefined, undefined, C]))));
+  }
   if (on('issue')) { H('Khó khăn, vướng mắc'); if (m.issues.length) m.issues.forEach((x) => bullet(x.title, ' ' + x.text)); else note('Không có khó khăn, vướng mắc đáng kể.'); }
   if (on('plan')) { H('Kế hoạch ' + lcFirst(m.next.label)); if (m.plan.length) m.plan.forEach((x) => bullet('', `${x.text}${x.due ? ' – hạn ' + vn(x.due) : ''}.`)); else note('Chưa có kế hoạch cho kỳ tới.'); }
-  if (on('prop') && lines(m.proposals).length) { H('Đề xuất, kiến nghị'); lines(m.proposals).forEach((x) => bullet('', x)); }
+  if (on('plant') && m.plant) {
+    H('Kế hoạch chi tiết ' + lcFirst(m.next.label));
+    if (!m.plant.length) note('Chưa có kế hoạch.');
+    else ch.push(table(['TT', 'Công việc', 'Dự án', 'Phụ trách', 'Hạn', 'Ưu tiên'], [6, 36, 20, 14, 12, 12], m.plant.map((x, i) => row([i + 1, x.title + (x.status === 'Trễ hạn' ? ' (trễ hạn)' : ''), x.project, x.who || '–', vn(x.due) || '–', x.priority], [C, undefined, undefined, undefined, C, C]))));
+  }
+  if (on('prop') && lines(m.proposals).length) { H(m.prop2 || 'Đề xuất, kiến nghị'); lines(m.proposals).forEach((x) => bullet('', x)); }
   if (on('sig')) ch.push(new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, borders: nob, rows: [new TableRow({ children: [
     new TableCell({ borders: nob, width: { size: 50, type: WidthType.PERCENTAGE }, children: [P('')] }),
     new TableCell({ borders: nob, width: { size: 50, type: WidthType.PERCENTAGE }, children: [P(tr('NGƯỜI BÁO CÁO', { b: true }), { al: C, before: 360, after: 0 }), P(tr('(Ký, ghi rõ họ tên)', { i: true, sz: 22 }), { al: C, after: 1200 }), P(tr(h.author, { b: true }), { al: C, after: 0 }), P(tr(h.position), { al: C })] }),

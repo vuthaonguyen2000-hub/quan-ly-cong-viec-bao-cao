@@ -14,6 +14,7 @@ interface Ctx {
   switchWs: (id: string) => void; createWs: (name: string) => Promise<void>;
   save: <T extends Row>(table: Table, row: Partial<T> & { id?: string }) => Promise<T | null>;
   remove: (table: Table, id: string) => Promise<void>;
+  removeMany: (table: Table, ids: string[]) => Promise<{ deleted: number; failed: number }>;
   saveProfile: (p: Partial<Profile>) => Promise<void>;
   saveWs: (p: Partial<Workspace>) => Promise<void>;
   reloadTeam: () => Promise<void>;
@@ -149,6 +150,18 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     if (error) { if (before) set((xs) => [...xs, before!]); toast('Không xóa được: ' + error.message); }
   }, [setters, toast]);
 
+  const removeMany = useCallback(async (table: Table, ids: string[]) => {
+    const c = sb(); let deleted: string[] = [];
+    for (let i = 0; i < ids.length; i += 200) {
+      const { data, error } = await c.from(table).delete().in('id', ids.slice(i, i + 200)).select('id');
+      if (error) { toast('Không xóa được: ' + error.message); break; }
+      deleted = deleted.concat((data || []).map((x: { id: string }) => x.id));
+    }
+    const gone = new Set(deleted);
+    setters[table]((xs) => xs.filter((x) => !gone.has(x.id)));
+    return { deleted: deleted.length, failed: ids.length - deleted.length };
+  }, [setters, toast]);
+
   const saveProfile = useCallback(async (p: Partial<Profile>) => {
     if (!session) return;
     const { data, error } = await sb().from('profiles').update(p).eq('id', session.user.id).select().single();
@@ -181,7 +194,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
 
   const value: Ctx = {
     ready, session, profile, workspaces, ws, role, members, invites, projects, tasks, goals, names,
-    switchWs: (id) => { setReady(false); setWsId(id); }, createWs, save, remove, saveProfile, saveWs, reloadTeam, toast,
+    switchWs: (id) => { setReady(false); setWsId(id); }, createWs, save, remove, removeMany, saveProfile, saveWs, reloadTeam, toast,
     can: (min) => !!role && rank[role] >= rank[min],
     signOut: async () => { await sb().auth.signOut(); },
   };
